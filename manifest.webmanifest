@@ -1,0 +1,29 @@
+{
+  "name": "Can Volkan Dökmeci",
+  "short_name": "C. V. Dökmeci",
+  "description": "Can Volkan Dökmeci, Yarım Kalan Konut Mağdurları Derneği (YAKOMDER) Kurucu Başkanı ve İstanbul Esenyurt'taki 3.296 bağımsız bölümlü Fi Side projesinde Fi Side Kat İrtifakı Sahipleri İnşaatı Tamamlama Yönetimi'nin Yönetim Kurulu Başkanıdır. 2006'dan bu yana lojistik ve operasyon yönetimi alanında çalışmaktadır.",
+  "lang": "tr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F8F7F4",
+  "theme_color": "#101C2D",
+  "icons": [
+    {
+      "src": "/assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/img/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

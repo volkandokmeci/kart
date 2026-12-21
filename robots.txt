@@ -1,0 +1,34 @@
+# canvolkandokmeci.com — robots.txt (tools/build.mjs tarafından üretilir)
+# Arama motorları ve yapay zekâ destekli arama sistemleri için açık bir kişisel bilgi sitesidir.
+
+User-agent: *
+Allow: /
+Disallow: /content/
+Disallow: /tools/
+
+# Yapay zekâ destekli arama botları (yanıtlarda kaynak gösterir) — content/site.json > aiCrawlers.search
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /content/
+Disallow: /tools/
+
+# Model eğitimi için veri toplayan botlar — content/site.json > aiCrawlers.training
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+User-agent: Bytespider
+User-agent: Amazonbot
+Allow: /
+Disallow: /content/
+Disallow: /tools/
+
+Sitemap: https://canvolkandokmeci.com/sitemap.xml

@@ -1,0 +1,102 @@
+{
+  "_aciklama": "Sitenin genel ayarları. Doğrulama kodlarını ve analiz kimliklerini buraya girin; boş bırakılan alanlar siteye eklenmez.",
+  "url": "https://canvolkandokmeci.com",
+  "name": "Can Volkan Dökmeci",
+  "alternateName": ["Can Volkan Dokmeci", "Volkan Dökmeci"],
+  "subtitle": "Sivil Toplum • Yönetim • Yazarlık",
+  "slogan": "Sahadan gelen deneyim, toplum için çözüm.",
+  "locale": "tr_TR",
+  "email": "volkandokmeci@yakom.org.tr",
+  "location": "İstanbul, Türkiye",
+  "roles": [
+    "Yarım Kalan Konut Mağdurları Derneği (YAKOMDER) Kurucu Başkanı",
+    "Fi Side Kat İrtifakı Sahipleri İnşaatı Tamamlama Yönetimi Yönetim Kurulu Başkanı",
+    "Operasyon ve Lojistik Yöneticisi",
+    "Yazar"
+  ],
+  "rolesShort": ["YAKOMDER Kurucu Başkanı", "Fi Side Tamamlama Yönetimi Yönetim Kurulu Başkanı", "Operasyon ve Lojistik Yöneticisi", "Yazar"],
+  "rolesEn": [
+    "Founding President, Association of Victims of Unfinished Housing (YAKOMDER)",
+    "Chairman of the Board, Fi Side Condominium Owners' Construction Completion Management",
+    "Operations and Logistics Manager",
+    "Author"
+  ],
+  "knowsAbout": [
+    "Yarım kalan konut projeleri",
+    "Konut mağduriyetleri",
+    "Hak sahiplerinin örgütlenmesi",
+    "İnşaat tamamlama modelleri",
+    "Kat irtifakı ve kat mülkiyeti yönetimi",
+    "Konut politikaları",
+    "Sivil toplum",
+    "Gayrimenkul ve proje yönetimi",
+    "Operasyon yönetimi",
+    "Lojistik yönetimi",
+    "Kurumsal yönetim",
+    "Veri odaklı yönetim",
+    "Türkiye-Azerbaycan enerji ilişkileri"
+  ],
+  "sameAs": [
+    "https://tr.linkedin.com/in/can-volkan-d%C3%B6kmeci-14a367a8",
+    "https://x.com/volkan_dokmeci",
+    "https://www.instagram.com/volkandokmeci/",
+    "https://orcid.org/0009-0002-5994-333X",
+    "https://yakom.org.tr/can-volkan-dokmeci",
+    "https://www.fiside.org/can-volkan-dokmeci.html",
+    "https://fisideyonetim.com.tr/biyografi/can-volkan-dokmeci-2"
+  ],
+  "social": [
+    {"label": "LinkedIn", "handle": "Profesyonel profil", "url": "https://tr.linkedin.com/in/can-volkan-d%C3%B6kmeci-14a367a8"},
+    {"label": "X", "handle": "@volkan_dokmeci", "url": "https://x.com/volkan_dokmeci"},
+    {"label": "Instagram", "handle": "@volkandokmeci", "url": "https://www.instagram.com/volkandokmeci/"},
+    {"label": "ORCID", "handle": "0009-0002-5994-333X", "url": "https://orcid.org/0009-0002-5994-333X"}
+  ],
+  "profiles": [
+    {"label": "YAKOM biyografisi", "url": "https://yakom.org.tr/can-volkan-dokmeci"},
+    {"label": "Fi Side resmî biyografisi", "url": "https://fisideyonetim.com.tr/biyografi/can-volkan-dokmeci-2"},
+    {"label": "Fi Side Malikleri Platformu biyografisi", "url": "https://www.fiside.org/can-volkan-dokmeci.html"},
+    {"label": "Fi Side basın arşivi", "url": "https://www.fiside.org/basinda.html"}
+  ],
+  "academic": {
+    "orcid": "https://orcid.org/0009-0002-5994-333X",
+    "googleScholar": "",
+    "dergipark": "",
+    "researchgate": ""
+  },
+  "organizations": {
+    "yakomder": {
+      "name": "Yarım Kalan Konut Mağdurları Derneği",
+      "alternateName": ["YAKOMDER", "YAKOM"],
+      "url": "https://yakom.org.tr/",
+      "foundingDate": "2026-11-06",
+      "registry": "Dernek Kütük No: 34-301-037",
+      "location": "Esenyurt, İstanbul",
+      "sameAs": ["https://estk.org/kutuk/yarim-kalan-konut-magdurlari-dernegi", "https://www.instagram.com/yakomturkiye/", "https://x.com/yakomturkiye"]
+    },
+    "fiside": {
+      "name": "Fi Side Kat İrtifakı Sahipleri İnşaatı Tamamlama Yönetimi",
+      "alternateName": ["Fi Side Yönetimi", "FiSide Tamamlama Yönetimi"],
+      "url": "https://fisideyonetim.com.tr/",
+      "foundingDate": "2025-02-14",
+      "location": "Esenyurt, İstanbul",
+      "sameAs": ["https://www.fiside.org/", "https://www.instagram.com/fisidemalikleri/", "https://x.com/fisidemalikleri"]
+    }
+  },
+  "verification": {
+    "_aciklama": "Google Search Console ve Bing Webmaster Tools'un HTML etiketi yöntemiyle verdiği kodları (yalnızca content değeri) buraya yapıştırın.",
+    "google": "",
+    "bing": "",
+    "yandex": ""
+  },
+  "analytics": {
+    "_aciklama": "Çerezsiz ölçüm. İkisi de ücretsiz. Boş bırakılırsa hiçbir ölçüm kodu yüklenmez.",
+    "cloudflareToken": "",
+    "goatcounterCode": ""
+  },
+  "aiCrawlers": {
+    "_aciklama": "search: yapay zekâ destekli arama botları (ChatGPT Search, Perplexity, Claude arama vb.). training: model eğitimi için veri toplayan botlar. true = izin ver.",
+    "search": true,
+    "training": true
+  },
+  "indexThreshold": 2
+}

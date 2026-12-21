@@ -1,0 +1,116 @@
+{
+  "_aciklama": "Basın arşivi. Her kayıt orijinal yayından doğrulanmıştır. 'summary' özgün kısa özettir; haber metni kopyalanmaz. Aynı ajans haberinin başka sitelerdeki tekrarları 'republished' altında listelenir, ayrı haber sayılmaz. type: haber | roportaj | kurumsal",
+  "items": [
+    {
+      "id": "fiside-portal-ulas-akhan-2026",
+      "date": "2026-11-22",
+      "outlet": "Fi Side haber portalı",
+      "title": "YAKOMDER Başkanı Can Volkan Dökmeci, Fi Side'ın ruhsat sürecini Başkan Vekili Ulaş Akhan'la görüştü",
+      "summary": "Esenyurt Belediye Başkan Vekili ile Fi Side projesinin ruhsat sürecine ilişkin yapılan görüşmenin duyurusu.",
+      "url": "https://fisideyonetim.com.tr/yakomder-baskani-can-volkan-dokmeci-fi-sidein-ruhsat-surecini-baskan-vekili-ulas-akhanla-gorustu-4331",
+      "category": "Fi Side",
+      "type": "kurumsal",
+      "agency": "",
+      "role": "YAKOMDER Başkanı",
+      "republished": []
+    },
+    {
+      "id": "cumhuriyet-2026-05-18",
+      "date": "2026-05-18",
+      "outlet": "Cumhuriyet",
+      "title": "Esenyurt'taki 'hayalet gökdelenler': Kundaklama iddiası",
+      "summary": "Fi Side şantiyesinde çıkan yangın ve yönetimin yaptığı suç duyurusu üzerine hazırlanan ajans haberi. Dökmeci, projenin 3.296 hak sahibiyle tamamlanacağını vurguluyor.",
+      "url": "https://www.cumhuriyet.com.tr/turkiye/esenyurt-taki-hayalet-gokdelenler-kundaklama-iddiasi-2504754",
+      "category": "Fi Side",
+      "type": "haber",
+      "agency": "İHA",
+      "role": "Fi Side Kat İrtifakı Sahipleri Yönetim Kurulu Başkanı",
+      "republished": [
+        {"outlet": "Haberler.com", "url": "https://www.haberler.com/3-sayfa/hayalet-gokdelenlerde-kundaklama-iddiasi-4-kisi-santiyeyi-atese-verdi-19857265-haberi/"}
+      ]
+    },
+    {
+      "id": "ekovitrin-2026-05-18",
+      "date": "2026-05-18",
+      "outlet": "Ekovitrin",
+      "title": "Esenyurt'ta Fi Side Şantiyesinde Şok Yangın! Mağdurlar “Tehdit Edildik, Kundaklandık” Dedi!",
+      "summary": "Aynı olayı projenin geçmişiyle birlikte ele alan haber. Dökmeci, yaşananları hak sahiplerine yönelik bir yıldırma girişimi olarak değerlendiriyor.",
+      "url": "https://www.ekovitrin.com/esenyurtta-fi-side-santiyesinde-sok-yangin-magdurlar-tehdit-edildik-kundaklandik-dedi",
+      "category": "Fi Side",
+      "type": "haber",
+      "agency": "",
+      "role": "Fi Side Kat İrtifakı Sahipleri Yönetim Kurulu Başkanı",
+      "republished": []
+    },
+    {
+      "id": "milliyet-2026-01-06",
+      "date": "2026-01-06",
+      "outlet": "Milliyet",
+      "title": "Esenyurt'ta bu görüntü tarihe karışıyor! Kritik tarih belli oldu: İnşaatı bitirmeyi hedefliyoruz",
+      "summary": "Projenin 2009'dan bugüne geçirdiği aşamalar ve hak sahiplerinin inşaatı genel kurul kararıyla seçilecek bir yükleniciyle tamamlama hedefi.",
+      "url": "https://www.milliyet.com.tr/ekonomi/esenyurtta-bu-goruntu-tarihe-karisiyor-kritik-tarih-belli-oldu-insaati-bitirmeyi-hedefliyoruz-7516442",
+      "category": "Fi Side",
+      "type": "haber",
+      "agency": "",
+      "role": "Fi Side Kat İrtifakı Sahipleri Yönetim Kurulu Başkanı",
+      "republished": []
+    },
+    {
+      "id": "galaksiturk-2025-12-21",
+      "date": "2025-12-21",
+      "outlet": "Galaksi Türk",
+      "title": "Fi-Side'da Dönüm Noktası: “Bizden Başka Çare Yok, Kendi Göbeğimizi Kendimiz Keseceğiz”",
+      "summary": "Soru-cevap biçiminde röportaj: yönetimin kuruluşundan sonraki ilk dokuz ay, imza süreci, genel kurul hazırlıkları, finansman modeli ve şeffaflık ilkeleri.",
+      "url": "https://galaksiturk.com/fi-sideda-donum-noktasibizden-baska-care-yok-kendi-gobegimizi-kendimiz-kesecegiz/2967/",
+      "category": "Fi Side",
+      "type": "roportaj",
+      "agency": "",
+      "role": "Fi-Side İnşaatı Tamamlama Yönetimi Başkanı",
+      "republished": [
+        {"outlet": "Veo Haber", "url": "https://veohaber.com/fi-sideda-donum-noktasibizden-baska-care-yok-kendi-gobegimizi-kendimiz-kesecegiz/5642/"},
+        {"outlet": "Sosyete Magazin", "url": "https://sosyetemagazin.com/fi-sideda-donum-noktasibizden-baska-care-yok-kendi-gobegimizi-kendimiz-kesecegiz/5290/"}
+      ]
+    },
+    {
+      "id": "fiside-portal-kurulus-2025",
+      "date": "2025-02-15",
+      "outlet": "Fi Side haber portalı",
+      "title": "FiSide Kat İrtifakı Sahipleri İnşaatı Tamamlama Yönetimi Kuruldu!",
+      "summary": "Tamamlama yönetiminin kuruluş duyurusu ve yönetimin ilk açıklaması.",
+      "url": "https://fisideyonetim.com.tr/yonetim-resmen-kuruldu-4308",
+      "category": "Fi Side",
+      "type": "kurumsal",
+      "agency": "",
+      "role": "Yönetim Kurulu Başkanı",
+      "republished": []
+    },
+    {
+      "id": "mynet-2023-12-10",
+      "date": "2023-12-10",
+      "outlet": "Mynet",
+      "title": "Esenyurt'ta site mağdurları eylem yaptı: 14 senedir evlerimizi teslim alamadık",
+      "summary": "Fi Side hak sahiplerinin site önünde yaptığı eylem üzerine ajans haberi. Dökmeci, hak sahibi olarak yarım kalan inşaatlar için yasal düzenleme çağrısında bulunuyor.",
+      "url": "https://haber.mynet.com/esenyurt-ta-site-magdurlari-eylem-yapti-14-senedir-evlerimizi-teslim-alamadik-110107168779",
+      "category": "Hak sahipliği",
+      "type": "haber",
+      "agency": "DHA",
+      "role": "Hak sahibi",
+      "republished": [
+        {"outlet": "Sondakika.com", "url": "https://www.sondakika.com/guncel/haber-esenyurt-ta-teslim-edilmeyen-sitenin-magdurlari-ey-16614991/"}
+      ]
+    },
+    {
+      "id": "sozcu-2023-01-31",
+      "date": "2023-01-31",
+      "outlet": "Sözcü",
+      "title": "Fi Yapı'nın projesinde hak sahipleri 13 yıldır konutlarını alamadı",
+      "summary": "Teslim edilmeyen konutlar üzerine hak sahiplerinin anlatımlarına yer veren haber. Haberde ad “Volkan Can Dökmeci” olarak geçmektedir.",
+      "url": "https://www.sozcu.com.tr/fi-yapinin-projesinde-hak-sahipleri-13-yildir-konutlarini-alamadi-wp7575126",
+      "category": "Hak sahipliği",
+      "type": "haber",
+      "agency": "ANKA",
+      "role": "Hak sahibi",
+      "republished": []
+    }
+  ]
+}

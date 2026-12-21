@@ -1,0 +1,103 @@
+{
+  "_aciklama": "Yayınlar. section: makaleler | kitaplar | arastirmalar. status: yayimlandi | hazirlik | degerlendirme. Yalnızca 'yayimlandi' olanlar yayımlanmış olarak gösterilir. Hakemli olduğu doğrulanmayan yayınlarda 'peerReviewed' false kalır.",
+  "items": [
+    {
+      "slug": "turkiye-azerbaycan-iliskilerinde-enerjinin-rolu",
+      "section": "makaleler",
+      "status": "yayimlandi",
+      "kind": "Dergi denemesi",
+      "lang": "en",
+      "title": "The Role of Energy in Turkey-Azerbaijan Relations",
+      "titleTr": "Türkiye-Azerbaycan İlişkilerinde Enerjinin Rolü",
+      "authorAs": "Can Volkan Dokmeci",
+      "date": "2024-07-01",
+      "dateLabel": "Temmuz 2024",
+      "publisher": "St Clements Education Group",
+      "periodical": "VERITAS",
+      "volume": "15",
+      "issue": "2",
+      "pages": "27–29",
+      "issn": "2307-2806",
+      "peerReviewed": false,
+      "url": "https://img1.wsimg.com/blobby/go/872c614a-6a54-4f99-a615-ded1d05ae23a/downloads/7236b4a5-6b3d-4cd3-a8fb-0a8896f9a221/VERITAS%20July%202024.pdf?ver=1757529817305#page=33",
+      "summaryTr": [
+        "Deneme, Türkiye ile Azerbaycan arasındaki ikili ilişkilerde enerjinin ekonomik, siyasi ve stratejik açıdan belirleyici rolünü inceliyor.",
+        "Azerbaycan'ın 1990'ların başındaki bağımsızlığıyla başlayan enerji iş birliğini, 2006'da açılan Bakü-Tiflis-Ceyhan petrol boru hattı ve TANAP ile TAP'tan oluşan Güney Gaz Koridoru üzerinden ele alıyor. Bu projelerin iki ülkenin enerji güvenliğini güçlendirdiğini ve bölgedeki jeopolitik ağırlıklarını artırdığını tartışıyor.",
+        "Kaynak çeşitlendirmesi, yenilenebilir enerjiye geçiş ihtiyacı ve bölgedeki dış aktörlerin etkisi gibi zorlukları değerlendirdikten sonra yenilenebilir enerji, enerji verimliliği, enerji ticareti ve piyasa entegrasyonu ile araştırma-geliştirme başlıklarında ortak adımlar öneriyor."
+      ],
+      "summaryEn": [
+        "The essay examines the economic, political and strategic weight of energy in bilateral relations between Türkiye and Azerbaijan.",
+        "It traces energy cooperation from Azerbaijan's independence in the early 1990s through the Baku-Tbilisi-Ceyhan oil pipeline, opened in 2006, and the Southern Gas Corridor formed by TANAP and TAP, arguing that these projects strengthened both countries' energy security and regional standing.",
+        "After reviewing challenges such as diversification, the transition to renewables and the influence of external actors, it proposes joint steps in renewable energy, energy efficiency, energy trade and market integration, and research and development."
+      ],
+      "keywords": ["enerji güvenliği", "Türkiye", "Azerbaycan", "Bakü-Tiflis-Ceyhan", "Güney Gaz Koridoru", "TANAP"]
+    },
+    {
+      "slug": "yarim-kalan-konut-projelerinde-cozum-seffaflik-ve-ortak-akilla-mumkun",
+      "section": "makaleler",
+      "status": "yayimlandi",
+      "kind": "Köşe yazısı",
+      "lang": "tr",
+      "title": "Yarım Kalan Konut Projelerinde Çözüm, Şeffaflık ve Ortak Akılla Mümkün",
+      "authorAs": "Can Volkan Dökmeci",
+      "date": "2026-10-08",
+      "dateLabel": "8 Ekim 2026",
+      "publisher": "Fi Side haber portalı",
+      "url": "https://fisideyonetim.com.tr/yazarlar/can-volkan-dokmeci/yarim-kalan-konut-projelerinde-cozum-seffaflik-ve-ortak-akilla-mumkun-522",
+      "summaryTr": [
+        "Yazı, yarım kalan bir konut projesinin yalnızca bitmemiş yapılar değil, yıllarca beklemede kalan aile planları anlamına geldiğini hatırlatarak başlıyor.",
+        "Fi Side örneğinde çözümün; farklı dönemlerde alınmış ruhsatlar, tadilat kararları ve sahadaki yapı durumu birlikte incelenerek, maliklerin mülkiyet haklarını, güvenlik koşullarını ve finansman ihtiyacını gözeten uygulanabilir bir yolla bulunabileceğini savunuyor.",
+        "Maliklerin doğrulanabilir bilgilerle düzenli bilgilendirilmesini ve hak sahipleri, uzmanlar ve kamu kurumları arasında ortak bir irade oluşturulmasını öneriyor."
+      ],
+      "keywords": ["yarım kalan konut", "Fi Side", "şeffaf yönetim", "hak sahipleri"]
+    },
+    {
+      "slug": "yarim-kalan-insaatlar",
+      "section": "kitaplar",
+      "status": "hazirlik",
+      "kind": "Kitap çalışması",
+      "lang": "tr",
+      "title": "Yarım Kalan İnşaatlar",
+      "subtitle": "Hak Sahipleri İçin Hukuki ve Uygulamalı Tamamlama Rehberi",
+      "coauthors": ["Av. Gürhan Gülsevin"],
+      "date": "2026-01-01",
+      "dateLabel": "2026",
+      "image": "book",
+      "statusText": "Hazırlık ve inceleme aşamasında. Baskı, satış veya yayın tarihi henüz ilan edilmemiştir.",
+      "summaryTr": [
+        "Durmuş konut projelerinde hak sahiplerinin karşılaştığı hukuki, idari, teknik ve mali sorunları uygulamaya dönük bir çerçevede ele alan rehber çalışması.",
+        "Hak sahipliğinin ve belgelerin değerlendirilmesi, inşaat tamamlama sürecinde izlenebilecek yöntemler ve 50 soru-50 cevap biçiminde genişletilmiş açıklamalar içermektedir. Mevcut çalışma nüshası 215 sayfadır."
+      ]
+    },
+    {
+      "slug": "yarim-kalan-konut-projeleri-nasil-tamamlaniyor",
+      "section": "arastirmalar",
+      "status": "hazirlik",
+      "kind": "Karşılaştırmalı araştırma",
+      "lang": "tr",
+      "title": "Yarım Kalan Konut Projeleri Nasıl Tamamlanıyor?",
+      "subtitle": "Beş ülkeden çözüm modelleri ve Türkiye için bir karar çerçevesi",
+      "date": "2026-12-18",
+      "dateLabel": "Aralık 2026",
+      "statusText": "Çalışma aşamasında; yayımlanmamıştır.",
+      "summaryTr": [
+        "Hindistan, Malezya, İrlanda, Dubai ve Brezilya'daki uygulamaları finansman, proje devri, yetki ve konut teslimi başlıklarında karşılaştıran ve Türkiye için bir karar çerçevesi öneren araştırma."
+      ]
+    },
+    {
+      "slug": "kamu-politikasi-sorunu-olarak-yarim-kalan-konut-projeleri",
+      "section": "arastirmalar",
+      "status": "degerlendirme",
+      "kind": "Akademik makale çalışması",
+      "lang": "tr",
+      "title": "Türkiye'de Yarım Kalan Konut Projelerinin Bir Kamu Politikası Sorunu Olarak Değerlendirilmesi",
+      "subtitle": "Uluslararası uygulamalar ve bütünleşik çözüm modeli önerisi",
+      "date": "2026-12-01",
+      "dateLabel": "2026",
+      "statusText": "Değerlendirme sürecindedir; yayımlanmamıştır.",
+      "summaryTr": [
+        "Yarım kalan konut projelerinin bireysel sözleşme uyuşmazlıklarının ötesinde bir kamu politikası meselesi olup olmadığını inceleyen; erken uyarı, tamamlama finansmanı, kurumsal iş birliği ve katılımcı yönetişim bileşenlerinden oluşan bir model öneren çalışma."
+      ]
+    }
+  ]
+}
