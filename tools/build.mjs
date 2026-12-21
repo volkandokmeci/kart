@@ -24,6 +24,8 @@ const bio = read('content/bio.json');
 const press = read('content/press.json').items.slice().sort((a, b) => b.date.localeCompare(a.date));
 const pubs = read('content/publications.json').items;
 const media = read('content/media.json');
+const reports = fs.existsSync(path.join(ROOT, 'content/reports.json')) ? read('content/reports.json').items.slice().sort((a, b) => b.date.localeCompare(a.date)) : [];
+const events = (media.events || []).slice().sort((a, b) => b.date.localeCompare(a.date));
 const posts = loadPosts();
 const URL_ = site.url.replace(/\/$/, '');
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
@@ -31,6 +33,8 @@ const PERSON_ID = `${URL_}/#person`;
 const WEBSITE_ID = `${URL_}/#website`;
 const ORG = { yakomder: `${URL_}/#yakomder`, fiside: `${URL_}/#fiside` };
 const written = new Set();
+const CV_PDF = '/assets/dosyalar/can-volkan-dokmeci-ozgecmis.pdf';
+const PRESS_ZIP = '/assets/dosyalar/can-volkan-dokmeci-basin-kiti.zip';
 
 /* ---------- Yardımcılar ---------- */
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -90,7 +94,7 @@ function loadPosts() {
     }
     for (const k of ['title', 'description', 'date']) if (!meta[k]) throw new Error(`${f}: '${k}' alanı zorunludur`);
     if (meta.draft === 'true') return null;
-    return { ...meta, slug: meta.slug || slugify(f.replace(/\.md$/, '')), html: md(m[2]), section: 'makaleler', status: 'yayimlandi', kind: meta.kind || 'Yazı', hosted: true, lang: meta.lang || 'tr', authorAs: site.name };
+    return { ...meta, slug: meta.slug || slugify(f.replace(/\.md$/, '')), html: md(m[2]), section: ['gorusler', 'cozum-onerileri'].includes(meta.section) ? meta.section : 'makaleler', status: 'yayimlandi', kind: meta.kind || 'Yazı', hosted: true, lang: meta.lang || 'tr', authorAs: site.name };
   }).filter(Boolean);
 }
 function inline(s) {
@@ -118,28 +122,44 @@ function md(src) {
 }
 
 /* ---------- Veri kümeleri ---------- */
+const byDate = (a, b) => b.date.localeCompare(a.date);
 const articles = [
   ...pubs.filter((p) => p.section === 'makaleler' && p.status === 'yayimlandi'),
-  ...posts,
-].sort((a, b) => b.date.localeCompare(a.date));
+  ...posts.filter((p) => p.section === 'makaleler'),
+].sort(byDate);
+const inSection = (sec) => [...pubs.filter((p) => (p.section === sec || (p.alsoIn || []).includes(sec)) && p.status === 'yayimlandi'), ...posts.filter((p) => p.section === sec)].sort(byDate);
+const opinions = inSection('gorusler');
+const proposals = inSection('cozum-onerileri');
 const books = pubs.filter((p) => p.section === 'kitaplar');
 const research = pubs.filter((p) => p.section === 'arastirmalar');
 const interviews = press.filter((p) => p.type === 'roportaj');
 const STATUS = { yayimlandi: 'Yayımlandı', hazirlik: 'Hazırlık aşamasında', degerlendirme: 'Değerlendirme sürecinde' };
-const articlePath = (a) => `/makaleler/${a.slug}/`;
+const articlePath = (a) => `/${a.section}/${a.slug}/`;
+const SECTION_LABEL = { makaleler: 'Makaleler', gorusler: 'Görüş ve analizler', 'cozum-onerileri': 'Çözüm önerileri' };
+const allArticles = [...articles, ...posts.filter((p) => p.section !== 'makaleler'), ...pubs.filter((p) => ['gorusler', 'cozum-onerileri'].includes(p.section) && p.status === 'yayimlandi')];
 
 /* ---------- Gezinme ---------- */
-const TH = site.indexThreshold || 2;
+const TH = site.indexThreshold || 1;
+const GTH = site.galleryThreshold || 6;
 const NAV = [
   { label: 'Hakkımda', path: '/hakkimda/', children: [{ label: 'Hakkımda', path: '/hakkimda/' }, { label: 'Özgeçmiş', path: '/ozgecmis/' }] },
   { label: 'Çalışmalarım', path: '/calismalarim/', children: [{ label: 'Tüm çalışmalar', path: '/calismalarim/' }, { label: 'Sivil toplum', path: '/sivil-toplum/' }, { label: 'Fi Side', path: '/fi-side/' }, { label: 'YAKOMDER', path: '/yakom/' }] },
-  { label: 'Yayınlar', path: '/yayinlar/', children: [{ label: 'Tüm yayınlar', path: '/yayinlar/' }, { label: 'Makaleler', path: '/makaleler/' }, { label: 'Kitaplar', path: '/kitaplar/' }, { label: 'Araştırmalar', path: '/arastirmalar/' }] },
+  { label: 'Yayınlar', path: '/yayinlar/', children: [
+    { label: 'Tüm yayınlar', path: '/yayinlar/' },
+    ...(articles.length >= TH ? [{ label: 'Makaleler', path: '/makaleler/' }] : []),
+    ...(opinions.length >= TH ? [{ label: 'Görüş ve analizler', path: '/gorusler/' }] : []),
+    ...(proposals.length >= TH ? [{ label: 'Çözüm önerileri', path: '/cozum-onerileri/' }] : []),
+    ...(books.length >= TH ? [{ label: 'Kitaplar', path: '/kitaplar/' }] : []),
+    ...(research.length >= TH ? [{ label: 'Araştırmalar', path: '/arastirmalar/' }] : []),
+    ...(reports.length >= TH ? [{ label: 'Faaliyet raporları', path: '/faaliyet-raporlari/' }] : []),
+  ] },
   { label: 'Medya', path: '/basinda-ben/', children: [
     { label: 'Basında', path: '/basinda-ben/' },
     ...(interviews.length >= TH ? [{ label: 'Röportajlar', path: '/roportajlar/' }] : []),
     ...(media.talks.length >= TH ? [{ label: 'Konuşmalar', path: '/konusmalar/' }] : []),
     { label: 'Videolar', path: '/videolar/' },
-    ...(media.gallery.length >= 10 ? [{ label: 'Galeri', path: '/galeri/' }] : []),
+    ...(events.length >= TH ? [{ label: 'Etkinlikler', path: '/etkinlikler/' }] : []),
+    ...(media.gallery.length >= GTH ? [{ label: 'Galeri', path: '/galeri/' }] : []),
   ] },
   { label: 'Basın Odası', path: '/basin-odasi/' },
   { label: 'İletişim', path: '/iletisim/' },
@@ -287,17 +307,25 @@ const ext = (u, t, cls = '') => `<a href="${u}" rel="noopener"${cls ? ` class="$
 const ilink = (p, t, from, cls = '') => `<a href="${href(p, from)}"${cls ? ` class="${cls}"` : ''}>${t}</a>`;
 function pressItem(p, from, hl = 3) {
   const typeLabel = { haber: 'Haber', roportaj: 'Röportaj', kurumsal: 'Kurumsal duyuru' }[p.type];
-  return `<article class="press-item"><div class="press-meta"><time datetime="${p.date}">${trDate(p.date)}</time><span class="tag">${typeLabel}</span>${p.agency ? `<span class="tag tag-quiet">${esc(p.agency)} kaynaklı</span>` : ''}</div><h${hl}><a href="${p.url}" rel="noopener" data-track="basin">${esc(p.title)}</a></h${hl}><p class="press-outlet">${esc(p.outlet)} · ${esc(p.category)} · Sıfat: ${esc(p.role)}</p><p>${esc(p.summary)}</p>${p.republished.length ? `<p class="small">Aynı içerik ayrıca: ${p.republished.map((r) => `<a href="${r.url}" rel="noopener" data-track="basin">${esc(r.outlet)}</a>`).join(', ')} <span class="muted">(${p.agency ? 'aynı ajans haberi' : 'aynı metnin yeniden yayımı'}; ayrı haber sayılmamıştır)</span></p>` : ''}</article>`;
+  return `<article class="press-item"><div class="press-meta"><time datetime="${p.date}">${trDate(p.date)}</time><span class="tag">${typeLabel}</span>${p.agency ? `<span class="tag tag-quiet">${esc(p.agency)} kaynaklı</span>` : ''}</div><h${hl}><a href="${p.url}" rel="noopener" data-track="basin">${esc(p.title)}</a></h${hl}><p class="press-outlet">${esc(p.outlet)} · ${esc(p.category)} · Sıfat: ${esc(p.role)}</p><p>${esc(p.summary)}</p>${p.republished.length ? `<p class="small muted">Ayrıca yayımlayan: ${p.republished.map((r) => `<a href="${r.url}" rel="noopener" data-track="basin">${esc(r.outlet)}</a>`).join(', ')}</p>` : ''}</article>`;
 }
 function articleCard(a, from, hl = 3) {
   const p = articlePath(a);
   return `<article class="card"><p class="card-meta"><span>${esc(a.kind)}</span><time datetime="${a.date}">${esc(a.dateLabel || trDate(a.date))}</time></p><h${hl}>${ilink(p, esc(a.title), from)}</h${hl}>${a.titleTr ? `<p class="card-sub" lang="tr">${esc(a.titleTr)}</p>` : ''}<p>${esc((a.summaryTr && a.summaryTr[0]) || a.description || '')}</p><p class="card-foot">${esc(a.periodical || a.publisher || 'canvolkandokmeci.com')}</p></article>`;
 }
 function workCard(p, from, hl = 3) {
-  return `<article class="card card-work"><p class="card-meta"><span>${esc(p.kind)}</span><span class="status status-${p.status}">${STATUS[p.status]}</span></p><h${hl}>${esc(p.title)}</h${hl}>${p.subtitle ? `<p class="card-sub">${esc(p.subtitle)}</p>` : ''}${p.summaryTr.map((s) => `<p>${esc(s)}</p>`).join('')}${p.statusText ? `<p class="note">${esc(p.statusText)}</p>` : ''}</article>`;
+  return `<article class="card card-work"><p class="card-meta"><span>${esc(p.kind)}</span><span class="status status-${p.status}">${STATUS[p.status]}</span></p><h${hl}>${esc(p.title)}</h${hl}>${p.subtitle ? `<p class="card-sub">${esc(p.subtitle)}</p>` : ''}${p.summaryTr.map((s) => `<p>${esc(s)}</p>`).join('')}</article>`;
 }
 function videoItem(v) {
   return `<li class="vid"><a href="${v.url}" rel="noopener" data-track="video"><time datetime="${v.date}">${trDate(v.date)}</time><strong>${esc(v.title)}</strong><span>${esc(v.platform)}</span></a></li>`;
+}
+function storyHtml(from) {
+  const st = bio.story;
+  return `<div class="story"><div class="story-head"><p class="kicker">Kişisel hikâye</p><h2 id="hikaye">${esc(st.title)}</h2></div><div class="story-body">${st.paragraphs.map((p, i) => `<p${i === 0 ? ' class="story-lead"' : ''}>${esc(p)}</p>`).join('')}<p class="story-sign">Can Volkan Dökmeci</p></div></div>`;
+}
+function journeyHtml(from, id = 'yolculuk') {
+  const tl = bio.timeline;
+  return `<div class="journey" data-journey><ol class="journey-rail" role="tablist" aria-label="Yıllar">${tl.map((t, i) => `<li role="presentation"><button type="button" role="tab" id="${id}-tab-${t.year}" aria-controls="${id}-${t.year}" aria-selected="${i === tl.length - 1}" tabindex="${i === tl.length - 1 ? 0 : -1}"><span class="journey-year">${t.year}</span><span class="journey-short">${esc(t.title)}</span></button></li>`).join('')}</ol><div class="journey-panels">${tl.map((t, i) => `<section class="journey-panel" role="tabpanel" id="${id}-${t.year}" aria-labelledby="${id}-tab-${t.year}"><p class="journey-big" aria-hidden="true">${t.year}</p><div><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p><p><a href="${href(t.link, from)}">${esc(t.linkText)} →</a></p></div></section>`).join('')}</div></div>`;
 }
 function factsHtml() {
   return `<dl class="facts">${bio.facts.map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join('')}</dl>`;
@@ -324,20 +352,22 @@ function orgCard(key, from) {
   <div class="hero-text">
     <p class="kicker kicker-light">${esc(site.subtitle)}</p>
     <h1>Can Volkan <span>Dökmeci</span></h1>
+    <ul class="roles">${site.rolesShort.slice(0, 2).map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+    <p class="roles-more">${site.rolesShort.slice(2).map(esc).join(' · ')}</p>
     <p class="slogan">${esc(site.slogan)}</p>
-    <ul class="roles">${site.roles.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
     <p class="hero-cta">${ilink('/hakkimda/', 'Biyografi', P, 'btn btn-gold')} ${ilink('/basin-odasi/', 'Basın odası', P, 'btn btn-ghost')}</p>
   </div>
   <figure class="hero-portrait">${picture('portrait', 'Can Volkan Dökmeci portresi', { sizes: '(min-width: 900px) 420px, 80vw', eager: true })}<figcaption>${esc(site.location)}</figcaption></figure>
 </div></section>
-<section class="section facts-band" aria-label="Doğrulanabilir bilgiler"><div class="wrap">${factsHtml()}<p class="facts-note">3.296, Fi Side projesindeki toplam bağımsız bölüm sayısıdır; yönetimin temsil ettiği kişi sayısını ifade etmez.</p></div></section>
+<section class="section facts-band" aria-label="Temel bilgiler"><div class="wrap">${factsHtml()}</div></section>
+${sec('section-story', storyHtml(P))}
 ${sec('', `${head2('Kısa biyografi', 'Sahada başlayan, kurumsallaşan bir mücadele.', '', 'kisa-biyografi')}<div class="prose cols-2"><p>${esc(bio.bio150)}</p></div><p>${ilink('/hakkimda/', 'Ayrıntılı biyografi →', P, 'more')} ${ilink('/ozgecmis/', 'Özgeçmiş →', P, 'more')}</p>`)}
 ${sec('section-alt', `${head2('Çalışma alanları', 'Odaklandığım konular.')}<ul class="areas">${bio.focusAreas.map((f) => `<li><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></li>`).join('')}</ul>`)}
-${sec('', `<div class="split"><div>${head2('Profesyonel kariyer', '2006\'dan bu yana operasyon ve lojistik yönetimi.', 'Kurumsal deneyimimi sektör ve görevler üzerinden aktarıyorum.')}${timeline(bio.career)}</div><div>${head2('Sivil toplum', 'Hak sahiplerinden kurumsal temsile.')}${timeline(bio.civic.slice(0, 4))}<p>${ilink('/sivil-toplum/', 'Sivil toplum çalışmaları →', P, 'more')}</p></div></div>`)}
+${sec('', `${head2('Yolculuk', '2006\'dan bugüne.', '', 'yolculuk-baslik')}${journeyHtml(P)}<p>${ilink('/ozgecmis/', 'Özgeçmiş →', P, 'more')} ${ilink('/sivil-toplum/', 'Sivil toplum çalışmaları →', P, 'more')}</p>`)}
 ${sec('section-alt', `${head2('Fi Side ve YAKOMDER', 'Yerelden ulusala ortak bir çözüm arayışı.')}<div class="grid-2">${orgCard('fiside', P)}${orgCard('yakomder', P)}</div>`)}
 ${sec('', `${head2('Son makaleler', 'Yazılar ve denemeler.')}<div class="grid-2">${articles.slice(0, 4).map((a) => articleCard(a, P)).join('')}</div><p>${ilink('/makaleler/', 'Tüm makaleler →', P, 'more')}</p>`)}
-${sec('section-alt', `${head2('Araştırmalar ve yayınlar', 'Hazırlanan çalışmalar.', 'Aşağıdaki çalışmalar henüz yayımlanmamıştır; durumları açıkça belirtilmiştir.')}<div class="grid-3">${[...books, ...research].map((p) => workCard(p, P)).join('')}</div><p>${ilink('/yayinlar/', 'Tüm yayınlar →', P, 'more')}</p>`)}
-${sec('', `${head2('Basında', 'Kamuoyuna yansıyan haberler.', 'Her kayıt orijinal yayına bağlıdır. Ajans haberlerinin tekrarları ayrı haber olarak sayılmamıştır.')}<div class="press-list">${press.filter((p) => p.type !== 'kurumsal').slice(0, 4).map((p) => pressItem(p, P)).join('')}</div><p>${ilink('/basinda-ben/', 'Tüm basın arşivi →', P, 'more')}</p>`)}
+${sec('section-alt', `${head2('Araştırmalar ve yayınlar', 'Hazırlanan çalışmalar.')}<div class="grid-3">${[...books, ...research].map((p) => workCard(p, P)).join('')}</div><p>${ilink('/yayinlar/', 'Tüm yayınlar →', P, 'more')}</p>`)}
+${sec('', `${head2('Basında', 'Kamuoyuna yansıyan haberler.')}<div class="press-list">${press.filter((p) => p.type !== 'kurumsal').slice(0, 4).map((p) => pressItem(p, P)).join('')}</div><p>${ilink('/basinda-ben/', 'Tüm basın arşivi →', P, 'more')}</p>`)}
 ${sec('section-alt', `${head2('Videolar ve konuşmalar', 'YAKOM kampanya videolarından seçki.')}<ul class="vids">${media.videos.slice(0, 4).map(videoItem).join('')}</ul><p>${ilink('/videolar/', 'Tüm videolar →', P, 'more')}</p>`)}
 ${sec('section-dark', `<div class="split">${`<div>${head2('Basın ve iletişim', 'Röportaj, basın ve iş birliği talepleri.')}<p class="lead-light">Basın, röportaj, akademik çalışma ve kurumsal iş birliği talepleri için e-posta ile ulaşabilirsiniz.</p><p><a class="email" href="mailto:${site.email}">${site.email}</a></p><p>${ilink('/basin-odasi/', 'Basın odası', P, 'btn btn-gold')} ${ilink('/iletisim/', 'İletişim', P, 'btn btn-ghost')}</p></div>`}<div><h2 class="h3-light">Sosyal medya ve profiller</h2>${socialList(P)}</div></div>`)}
 `;
@@ -352,24 +382,25 @@ ${sec('section-dark', `<div class="split">${`<div>${head2('Basın ve iletişim',
 <div class="prose">${bio.bio300.map((p, i) => `<p${i === 0 ? ' class="first"' : ''}>${esc(p)}</p>`).join('')}</div></div>`)}
 ${sec('section-alt', `${head2('Görevler', 'Güncel görevler')}<ul class="roles-list">${site.roles.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>`)}
 ${sec('', `${head2('Sık sorulan sorular', 'Can Volkan Dökmeci hakkında')}<div class="faq">${bio.faq.map((f) => `<div class="qa"><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></div>`).join('')}</div>`)}
-${sec('section-alt', `${head2('Kaynaklar', 'Kurumsal biyografiler ve doğrulama')}<p>Bu sayfadaki bilgiler aşağıdaki kurumsal kaynaklarla tutarlıdır.</p>${socialList(P)}<p class="small muted">Son güncelleme: <time datetime="${bio.updated}">${trDate(bio.updated)}</time></p>`)}`;
+${sec('section-alt', `${head2('Profiller', 'Kurumsal biyografiler ve bağlantılar')}${socialList(P)}<p class="small muted">Son güncelleme: <time datetime="${bio.updated}">${trDate(bio.updated)}</time></p>`)}`;
   page({ path: P, title: 'Hakkımda | Can Volkan Dökmeci kimdir? Biyografi', description: 'Can Volkan Dökmeci kimdir? YAKOMDER Kurucu Başkanı ve Fi Side Yönetim Kurulu Başkanı Can Volkan Dökmeci\'nin biyografisi, görevleri ve sık sorulan sorular.', h1: 'Hakkımda', body, pageType: ['AboutPage', 'ProfilePage'], webPageExtra: { mainEntity: { '@id': PERSON_ID } }, withIdentity: true, modified: bio.updated, sitemapImages: [{ loc: abs('/assets/img/office-1400.webp'), title: 'Can Volkan Dökmeci, Fi Side Tamamlama Yönetimi ofisinde' }], priority: '0.9' });
 }
 
 /* --- Özgeçmiş --- */
 {
   const P = '/ozgecmis/';
-  const body = sec('', `<div class="page-head"><p class="kicker">Özgeçmiş</p><h1>Can Volkan Dökmeci özgeçmişi</h1><p class="lead">Sivil toplum görevleri, profesyonel deneyim ve yayınlar.</p></div>
+  const body = sec('', `<div class="print-only print-head"><p><strong>${esc(site.roles.slice(0, 2).join(' · '))}</strong></p><p>${esc(site.email)} · canvolkandokmeci.com · ORCID 0009-0002-5994-333X</p></div><div class="page-head"><p class="kicker">Özgeçmiş</p><h1>Can Volkan Dökmeci özgeçmişi</h1><p class="lead">Sivil toplum görevleri, profesyonel deneyim ve yayınlar.</p><p class="cv-actions"><a class="btn btn-bordo" href="${href(CV_PDF, P)}" download data-track="indirme">Özgeçmişi indir (PDF)</a> <button class="btn btn-outline" type="button" data-print>Yazdır</button></p></div>
+<section class="cv-journey" aria-labelledby="cv-yolculuk"><h2 id="cv-yolculuk" class="sr-only">Zaman çizelgesi</h2>${journeyHtml(P, 'cvyol')}</section>
 <div class="cv">
 <section aria-labelledby="cv-gorev"><h2 id="cv-gorev">Güncel görevler</h2><ul class="cv-list">
 <li><span class="cv-when">2026 –</span><div><h3>Kurucu Başkan</h3><p>Yarım Kalan Konut Mağdurları Derneği (YAKOMDER), İstanbul. Kuruluş: ${trDate(site.organizations.yakomder.foundingDate)}.</p></div></li>
 <li><span class="cv-when">2025 –</span><div><h3>Yönetim Kurulu Başkanı</h3><p>Fi Side Kat İrtifakı Sahipleri İnşaatı Tamamlama Yönetimi, Esenyurt. Kuruluş: ${trDate(site.organizations.fiside.foundingDate)}.</p></div></li>
 </ul></section>
-<section aria-labelledby="cv-is"><h2 id="cv-is">Profesyonel deneyim</h2><ul class="cv-list">${bio.career.slice().reverse().map((c) => `<li><span class="cv-when">${esc(c.period)}</span><div><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></div></li>`).join('')}</ul><p class="small muted">Profesyonel deneyim, çalışılan kurumların adları yerine sektör ve görev tanımlarıyla aktarılmıştır.</p></section>
+<section aria-labelledby="cv-is"><h2 id="cv-is">Profesyonel deneyim</h2><ul class="cv-list">${bio.career.slice().reverse().map((c) => `<li><span class="cv-when">${esc(c.period)}</span><div><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></div></li>`).join('')}</ul></section>
 <section aria-labelledby="cv-yayin"><h2 id="cv-yayin">Yayınlar</h2><ul class="cv-list">${articles.map((a) => `<li><span class="cv-when">${esc(a.dateLabel || trDate(a.date))}</span><div><h3>${ilink(articlePath(a), esc(a.title), P)}</h3><p>${esc(a.kind)} · ${esc(a.periodical ? `${a.periodical}, Cilt ${a.volume}, Sayı ${a.issue}, s. ${a.pages}` : a.publisher)}</p></div></li>`).join('')}</ul></section>
 <section aria-labelledby="cv-calisma"><h2 id="cv-calisma">Hazırlanan çalışmalar</h2><ul class="cv-list">${[...books, ...research].map((p) => `<li><span class="cv-when">${esc(p.dateLabel)}</span><div><h3>${esc(p.title)}</h3><p>${esc(p.kind)} · ${STATUS[p.status]}</p></div></li>`).join('')}</ul></section>
 <section aria-labelledby="cv-alan"><h2 id="cv-alan">Uzmanlık alanları</h2><ul class="chips">${site.knowsAbout.map((k) => `<li>${esc(k)}</li>`).join('')}</ul></section>
-<section aria-labelledby="cv-akademik"><h2 id="cv-akademik">Akademik kimlik</h2><ul class="cv-list"><li><span class="cv-when">ORCID</span><div><p>${ext(site.academic.orcid, '0009-0002-5994-333X')}</p></div></li>${site.academic.googleScholar ? `<li><span class="cv-when">Google Scholar</span><div><p>${ext(site.academic.googleScholar, 'Profil')}</p></div></li>` : ''}${site.academic.dergipark ? `<li><span class="cv-when">DergiPark</span><div><p>${ext(site.academic.dergipark, 'Profil')}</p></div></li>` : ''}</ul></section>
+<section aria-labelledby="cv-akademik"><h2 id="cv-akademik">Akademik kimlik</h2><ul class="cv-list"><li><span class="cv-when">ORCID</span><div><p>${ext(site.academic.orcid, '0009-0002-5994-333X')}</p></div></li>${site.academic.researchgate ? `<li><span class="cv-when">ResearchGate</span><div><p>${ext(site.academic.researchgate, 'Profil')}</p></div></li>` : ''}${site.academic.googleScholar ? `<li><span class="cv-when">Google Scholar</span><div><p>${ext(site.academic.googleScholar, 'Profil')}</p></div></li>` : ''}${site.academic.dergipark ? `<li><span class="cv-when">DergiPark</span><div><p>${ext(site.academic.dergipark, 'Profil')}</p></div></li>` : ''}</ul></section>
 <section aria-labelledby="cv-dil"><h2 id="cv-dil">Diller</h2><p>Türkçe, İngilizce</p></section>
 </div>`);
   page({ path: P, title: 'Özgeçmiş | Can Volkan Dökmeci', description: 'Can Volkan Dökmeci özgeçmişi: YAKOMDER ve Fi Side görevleri, 2006\'dan bu yana operasyon ve lojistik yönetimi deneyimi, yayınlar ve uzmanlık alanları.', h1: 'Özgeçmiş', body, pageType: 'ProfilePage', webPageExtra: { mainEntity: { '@id': PERSON_ID } }, crumbs: [{ name: 'Ana sayfa', path: '/' }, { name: 'Hakkımda', path: '/hakkimda/' }, { name: 'Özgeçmiş', path: P }], modified: bio.updated, priority: '0.8' });
@@ -421,11 +452,11 @@ ${sec('section-alt', `${head2('Kampanyalar', 'YAKOM Türkiye videoları')}<ul cl
 {
   const P = '/yayinlar/';
   const body = `${sec('', `<div class="page-head"><p class="kicker">Yayınlar</p><h1>Yazılar ve yayınlar</h1><p class="lead">Konut politikaları, yarım kalan inşaatlar, yönetişim ve uluslararası ilişkiler üzerine yayımlanmış yazılar ile hazırlanan çalışmalar.</p></div>
-<h2 class="h-sub">Yayımlanmış yazılar</h2><div class="grid-2">${articles.map((a) => articleCard(a, P)).join('')}</div>
+<h2 class="h-sub">Yayımlanmış yazılar</h2><div class="grid-2">${articles.map((a) => articleCard(a, P)).join('')}</div>${opinions.length ? `<h2 class="h-sub">Görüş ve analizler</h2><div class="grid-2">${opinions.map((a) => articleCard(a, P)).join('')}</div>` : ''}${proposals.length ? `<h2 class="h-sub">Çözüm önerileri</h2><div class="grid-2">${proposals.map((a) => articleCard(a, P)).join('')}</div>` : ''}
 <h2 class="h-sub">Kitap</h2><div class="grid-2">${books.map((p) => workCard(p, P)).join('')}</div>
 <h2 class="h-sub">Araştırmalar</h2><div class="grid-2">${research.map((p) => workCard(p, P)).join('')}</div>
-<div class="side-box"><h2>Akademik profiller</h2><p>${ext(site.academic.orcid, 'ORCID: 0009-0002-5994-333X')}</p><p class="small muted">Google Scholar ve DergiPark profilleri oluşturulduğunda burada listelenecektir.</p></div>`)}`;
-  page({ path: P, title: 'Yayınlar | Can Volkan Dökmeci makaleleri, kitap ve araştırmalar', description: 'Can Volkan Dökmeci\'nin yayımlanmış makaleleri, VERITAS dergisindeki denemesi, hazırlanan kitap ve araştırma çalışmaları. Yayın durumları açıkça belirtilmiştir.', h1: 'Yayınlar', body, pageType: 'CollectionPage', webPageExtra: { mainEntity: itemList(articles.map((a) => ({ url: abs(articlePath(a)), name: a.title }))) }, crumbs: [{ name: 'Ana sayfa', path: '/' }, { name: 'Yayınlar', path: P }], priority: '0.8' });
+<div class="side-box"><h2>Akademik profiller</h2><p>${ext(site.academic.orcid, 'ORCID: 0009-0002-5994-333X')}</p>${site.academic.googleScholar ? `<p>${ext(site.academic.googleScholar, 'Google Scholar')}</p>` : ''}${site.academic.dergipark ? `<p>${ext(site.academic.dergipark, 'DergiPark')}</p>` : ''}</div>`)}`;
+  page({ path: P, title: 'Yayınlar | Can Volkan Dökmeci makaleleri, kitap ve araştırmalar', description: 'Can Volkan Dökmeci\'nin yayımlanmış makaleleri, VERITAS dergisindeki denemesi, görüş yazıları, hazırlanan kitap ve araştırma çalışmaları.', h1: 'Yayınlar', body, pageType: 'CollectionPage', webPageExtra: { mainEntity: itemList(articles.map((a) => ({ url: abs(articlePath(a)), name: a.title }))) }, crumbs: [{ name: 'Ana sayfa', path: '/' }, { name: 'Yayınlar', path: P }], priority: '0.8' });
 }
 
 /* --- Makaleler --- */
@@ -435,7 +466,7 @@ ${sec('section-alt', `${head2('Kampanyalar', 'YAKOM Türkiye videoları')}<ul cl
   page({ path: P, title: 'Makaleler | Can Volkan Dökmeci', description: 'Can Volkan Dökmeci\'nin yayımlanmış makaleleri ve yazıları: yarım kalan konut projeleri, şeffaf yönetim ve Türkiye-Azerbaycan enerji ilişkileri.', h1: 'Makaleler', body, pageType: 'CollectionPage', webPageExtra: { mainEntity: itemList(articles.map((a) => ({ url: abs(articlePath(a)), name: a.title }))) }, crumbs: [{ name: 'Ana sayfa', path: '/' }, { name: 'Yayınlar', path: '/yayinlar/' }, { name: 'Makaleler', path: P }], index: articles.length >= 1, priority: '0.8' });
 }
 /* --- Makale ayrıntı sayfaları --- */
-for (const a of articles) {
+for (const a of allArticles.filter((x, i, arr) => arr.findIndex((y) => articlePath(y) === articlePath(x)) === i)) {
   const P = articlePath(a);
   const isScholarly = !!a.periodical;
   const citation = isScholarly ? `Dokmeci, C. V. (${a.date.slice(0, 4)}). ${a.title}. <em>${esc(a.periodical)}</em>, ${a.volume}(${a.issue}), ${a.pages}. ISSN ${a.issn}.` : `Dökmeci, C. V. (${trDate(a.date)}). ${esc(a.title)}. ${esc(a.publisher)}.`;
@@ -446,23 +477,23 @@ for (const a of articles) {
   const body = a.hosted
     ? sec('', `<article class="article"><header class="page-head"><p class="kicker">${esc(a.kind)}</p><h1>${esc(a.title)}</h1><p class="lead">${esc(a.description)}</p><p class="byline">${ilink('/hakkimda/', esc(site.name), P)} · <time datetime="${a.date}">${trDate(a.date)}</time>${a.updated ? ` · Güncelleme: <time datetime="${a.updated}">${trDate(a.updated)}</time>` : ''}</p></header><div class="prose article-body">${a.html}</div></article>`)
     : sec('', `<article class="article"><header class="page-head"><p class="kicker">${esc(a.kind)}${isScholarly ? ' · İngilizce' : ''}</p><h1${a.lang === 'en' ? ' lang="en"' : ''}>${esc(a.title)}</h1>${a.titleTr ? `<p class="lead">${esc(a.titleTr)}</p>` : ''}<p class="byline">Yazar: ${ilink('/hakkimda/', esc(site.name), P)}${a.authorAs !== site.name ? ` (yayında: ${esc(a.authorAs)})` : ''} · <time datetime="${a.date}">${esc(a.dateLabel)}</time> · ${esc(a.periodical || a.publisher)}</p></header>
-<div class="split"><div class="prose"><h2>Türkçe özet</h2>${a.summaryTr.map((s) => `<p>${esc(s)}</p>`).join('')}${a.summaryEn ? `<h2 lang="en">Abstract (English)</h2>${a.summaryEn.map((s) => `<p lang="en">${esc(s)}</p>`).join('')}` : ''}<p class="note">Bu sayfa yazının özgün bir özetidir; tam metin orijinal yayında yer almaktadır.</p><p>${ext(a.url, 'Orijinal yayını aç', 'btn btn-bordo')}</p></div>
-<aside class="side-box"><h2>Yayın bilgisi</h2><dl class="kv">${isScholarly ? `<div><dt>Dergi</dt><dd>${esc(a.periodical)}</dd></div><div><dt>Yayıncı</dt><dd>${esc(a.publisher)}</dd></div><div><dt>Cilt / Sayı</dt><dd>${a.volume} / ${a.issue}</dd></div><div><dt>Sayfa</dt><dd>${a.pages}</dd></div><div><dt>ISSN</dt><dd>${a.issn}</dd></div><div><dt>Tarih</dt><dd>${esc(a.dateLabel)}</dd></div><div><dt>Tür</dt><dd>${esc(a.kind)}</dd></div>` : `<div><dt>Yayın</dt><dd>${esc(a.publisher)}</dd></div><div><dt>Tarih</dt><dd>${esc(a.dateLabel)}</dd></div><div><dt>Tür</dt><dd>${esc(a.kind)}</dd></div>`}</dl><h3>Kaynak gösterimi</h3><p class="cite">${citation}</p>${isScholarly && a.peerReviewed === false ? '<p class="small muted">Derginin künyesinde hakem sürecine ilişkin bir bilgi yer almamaktadır.</p>' : ''}</aside></div></article>`);
-  page({ path: P, title: (a.titleTr || a.title).length > 50 ? (a.titleTr || a.title) : `${a.titleTr || a.title} | Can Volkan Dökmeci`, description: a.description || `${a.kind}: ${(a.summaryTr || [''])[0]}`.slice(0, 158), h1: a.title, body, ogType: 'article', webPageExtra: { mainEntity: { '@id': `${abs(P)}#article` } }, ld: [articleLd], crumbs: [{ name: 'Ana sayfa', path: '/' }, { name: 'Yayınlar', path: '/yayinlar/' }, { name: 'Makaleler', path: '/makaleler/' }, { name: a.titleTr || a.title, path: P }], modified: a.updated || a.date, priority: '0.7' });
+<div class="split"><div class="prose"><h2>Türkçe özet</h2>${a.summaryTr.map((s) => `<p>${esc(s)}</p>`).join('')}${a.summaryEn ? `<h2 lang="en">Abstract (English)</h2>${a.summaryEn.map((s) => `<p lang="en">${esc(s)}</p>`).join('')}` : ''}<p>${ext(a.url, 'Tam metni orijinal yayında oku', 'btn btn-bordo')}</p></div>
+<aside class="side-box"><h2>Yayın bilgisi</h2><dl class="kv">${isScholarly ? `<div><dt>Dergi</dt><dd>${esc(a.periodical)}</dd></div><div><dt>Yayıncı</dt><dd>${esc(a.publisher)}</dd></div><div><dt>Cilt / Sayı</dt><dd>${a.volume} / ${a.issue}</dd></div><div><dt>Sayfa</dt><dd>${a.pages}</dd></div><div><dt>ISSN</dt><dd>${a.issn}</dd></div><div><dt>Tarih</dt><dd>${esc(a.dateLabel)}</dd></div><div><dt>Tür</dt><dd>${esc(a.kind)}</dd></div>` : `<div><dt>Yayın</dt><dd>${esc(a.publisher)}</dd></div><div><dt>Tarih</dt><dd>${esc(a.dateLabel)}</dd></div><div><dt>Tür</dt><dd>${esc(a.kind)}</dd></div>`}</dl><h3>Kaynak gösterimi</h3><p class="cite">${citation}</p></aside></div></article>`);
+  page({ path: P, title: (a.titleTr || a.title).length > 50 ? (a.titleTr || a.title) : `${a.titleTr || a.title} | Can Volkan Dökmeci`, description: a.description || `${a.kind}: ${(a.summaryTr || [''])[0]}`.slice(0, 158), h1: a.title, body, ogType: 'article', webPageExtra: { mainEntity: { '@id': `${abs(P)}#article` } }, ld: [articleLd], crumbs: [{ name: 'Ana sayfa', path: '/' }, { name: 'Yayınlar', path: '/yayinlar/' }, { name: SECTION_LABEL[a.section], path: `/${a.section}/` }, { name: a.titleTr || a.title, path: P }], modified: a.updated || a.date, priority: '0.7' });
 }
 
 /* --- Kitaplar --- */
 {
   const P = '/kitaplar/';
   const b = books[0];
-  const body = sec('', `<div class="page-head"><p class="kicker">Kitaplar</p><h1>Kitap çalışmaları</h1><p class="lead">Yayın sürecindeki kitap çalışmaları. Yayımlanmamış çalışmalar yayımlanmış gibi gösterilmez.</p></div>${books.map((bk) => `<article class="book"><figure>${picture('book', `${bk.title} kitabının taslak kapağı`, { sizes: '(min-width: 900px) 300px, 60vw', from: P })}<figcaption>Taslak kapak</figcaption></figure><div><p class="card-meta"><span>${esc(bk.kind)}</span><span class="status status-${bk.status}">${STATUS[bk.status]}</span></p><h2>${esc(bk.title)}</h2><p class="card-sub">${esc(bk.subtitle)}</p><p class="byline">Yazarlar: ${esc(bk.coauthors.join(', '))} ve ${esc(site.name)}</p>${bk.summaryTr.map((s) => `<p>${esc(s)}</p>`).join('')}<p class="note">${esc(bk.statusText)}</p></div></article>`).join('')}`);
+  const body = sec('', `<div class="page-head"><p class="kicker">Kitaplar</p><h1>Kitap çalışmaları</h1><p class="lead">Yarım kalan konut projelerinde hak sahiplerine yönelik kitap çalışmaları.</p></div>${books.map((bk) => `<article class="book"><figure>${picture('book', `${bk.title} kitabının taslak kapağı`, { sizes: '(min-width: 900px) 300px, 60vw', from: P })}<figcaption>Taslak kapak</figcaption></figure><div><p class="card-meta"><span>${esc(bk.kind)}</span><span class="status status-${bk.status}">${STATUS[bk.status]}</span></p><h2>${esc(bk.title)}</h2><p class="card-sub">${esc(bk.subtitle)}</p><p class="byline">Yazarlar: ${esc(bk.coauthors.join(', '))} ve ${esc(site.name)}</p>${bk.summaryTr.map((s) => `<p>${esc(s)}</p>`).join('')}</div></article>`).join('')}`);
   page({ path: P, title: 'Kitaplar | Can Volkan Dökmeci — Yarım Kalan İnşaatlar', description: 'Can Volkan Dökmeci ve Av. Gürhan Gülsevin\'in hazırladığı “Yarım Kalan İnşaatlar” hak sahipleri rehberi kitap çalışması ve güncel yayın durumu.', h1: 'Kitaplar', body, pageType: 'CollectionPage', ld: [{ '@type': 'Book', '@id': `${abs(P)}#${b.slug}`, name: b.title, alternativeHeadline: b.subtitle, author: [{ '@id': PERSON_ID }, { '@type': 'Person', name: 'Gürhan Gülsevin', honorificPrefix: 'Av.' }], inLanguage: 'tr-TR', creativeWorkStatus: 'Hazırlık aşamasında', numberOfPages: 215, description: b.summaryTr[0], image: abs('/assets/img/book-600.webp') }], crumbs: [{ name: 'Ana sayfa', path: '/' }, { name: 'Yayınlar', path: '/yayinlar/' }, { name: 'Kitaplar', path: P }], index: books.length >= 1, sitemapImages: [{ loc: abs('/assets/img/book-600.webp'), title: `${b.title} taslak kapak` }], priority: '0.6' });
 }
 
 /* --- Araştırmalar --- */
 {
   const P = '/arastirmalar/';
-  const body = sec('', `<div class="page-head"><p class="kicker">Araştırmalar</p><h1>Araştırma çalışmaları</h1><p class="lead">Yarım kalan konut projelerine ilişkin devam eden araştırmalar. Her çalışmanın güncel durumu belirtilmiştir.</p></div><div class="grid-2">${research.map((p) => workCard(p, P, 2)).join('')}</div><p class="small muted">Çalışmalar yayımlandığında künye bilgileri ve bağlantıları bu sayfaya eklenecektir.</p>`);
+  const body = sec('', `<div class="page-head"><p class="kicker">Araştırmalar</p><h1>Araştırma çalışmaları</h1><p class="lead">Yarım kalan konut projelerine ilişkin araştırma çalışmaları.</p></div><div class="grid-2">${research.map((p) => workCard(p, P, 2)).join('')}</div>`);
   page({ path: P, title: 'Araştırmalar | Can Volkan Dökmeci', description: 'Can Volkan Dökmeci\'nin yarım kalan konut projeleri üzerine karşılaştırmalı ve kamu politikası odaklı araştırma çalışmaları ve güncel durumları.', h1: 'Araştırmalar', body, pageType: 'CollectionPage', crumbs: [{ name: 'Ana sayfa', path: '/' }, { name: 'Yayınlar', path: '/yayinlar/' }, { name: 'Araştırmalar', path: P }], index: research.length >= TH, priority: '0.6' });
 }
 
@@ -471,8 +502,7 @@ for (const a of articles) {
   const P = '/basinda-ben/';
   const news = press.filter((p) => p.type !== 'kurumsal');
   const years = [...new Set(news.map((p) => p.date.slice(0, 4)))];
-  const body = sec('', `<div class="page-head"><p class="kicker">Basında</p><h1>Basında Can Volkan Dökmeci</h1><p class="lead">Can Volkan Dökmeci'nin yer aldığı haber ve röportajlar. Her kayıt orijinal yayından doğrulanmış ve kaynağına bağlanmıştır; haber metinleri ilgili yayın kuruluşlarına aittir.</p></div>
-<p class="note">Aynı ajans haberinin farklı sitelerdeki tekrarları ayrı haber olarak sayılmamış, ilgili kaydın altında “aynı içerik ayrıca” başlığıyla gösterilmiştir.</p>
+  const body = sec('', `<div class="page-head"><p class="kicker">Basında</p><h1>Basında Can Volkan Dökmeci</h1><p class="lead">Can Volkan Dökmeci'nin yer aldığı haber ve röportajlar. Haber metinleri ilgili yayın kuruluşlarına aittir.</p></div>
 ${years.map((y) => `<section aria-labelledby="y${y}"><h2 id="y${y}" class="h-year">${y}</h2><div class="press-list">${news.filter((p) => p.date.startsWith(y)).map((p) => pressItem(p, P)).join('')}</div></section>`).join('')}
 <section aria-labelledby="kurumsal"><h2 id="kurumsal" class="h-year">Kurumsal duyurular</h2><div class="press-list">${press.filter((p) => p.type === 'kurumsal').map((p) => pressItem(p, P)).join('')}</div></section>
 <p class="small">Daha geniş Fi Side basın arşivi: ${ext('https://www.fiside.org/basinda.html', 'fiside.org/basinda')}</p>`);
@@ -504,7 +534,7 @@ ${years.map((y) => `<section aria-labelledby="y${y}"><h2 id="y${y}" class="h-yea
 {
   const P = '/galeri/';
   const body = sec('', `<div class="page-head"><p class="kicker">Galeri</p><h1>Fotoğraf galerisi</h1><p class="lead">Gerçek fotoğraflar ve kampanya görselleri.</p></div><div class="gallery">${media.gallery.map((g) => `<figure>${picture(g.image, g.caption, { sizes: '(min-width: 900px) 33vw, 90vw', from: P })}<figcaption>${esc(g.caption)}</figcaption></figure>`).join('')}</div>`);
-  page({ path: P, title: 'Galeri | Can Volkan Dökmeci', description: 'Can Volkan Dökmeci\'nin fotoğrafları ve Fi Side, YAKOM kampanya görselleri.', h1: 'Galeri', body, crumbs: [{ name: 'Ana sayfa', path: '/' }, { name: 'Basında', path: '/basinda-ben/' }, { name: 'Galeri', path: P }], index: media.gallery.length >= 10 });
+  page({ path: P, title: 'Galeri | Can Volkan Dökmeci', description: 'Can Volkan Dökmeci\'nin fotoğrafları ve Fi Side, YAKOM kampanya görselleri.', h1: 'Galeri', body, crumbs: [{ name: 'Ana sayfa', path: '/' }, { name: 'Basında', path: '/basinda-ben/' }, { name: 'Galeri', path: P }], index: media.gallery.length >= GTH });
 }
 
 /* --- Basın odası --- */
@@ -519,7 +549,7 @@ ${years.map((y) => `<section aria-labelledby="y${y}"><h2 id="y${y}" class="h-yea
 <section aria-labelledby="ben" lang="en"><h2 id="ben">English biography</h2><div class="bio-box" id="bio-en">${bio.bioEn.map((p) => `<p>${esc(p)}</p>`).join('')}</div><button class="copy" type="button" data-copy-target="bio-en">Copy text</button></section>
 </div>`)}
 ${sec('section-alt', `${head2('Portreler', 'Yayında kullanılabilir gerçek portreler')}<div class="portraits"><figure>${picture('portrait', 'Can Volkan Dökmeci portresi', { sizes: '(min-width: 900px) 320px, 80vw', from: P })}<figcaption>Portre · 1254 × 1254 piksel<br><a href="${href('/assets/img/portrait-1254.jpg', P)}" download>JPEG indir</a> · <a href="${href('/assets/img/portrait-1254.webp', P)}" download>WebP indir</a></figcaption></figure><figure>${picture('office', 'Can Volkan Dökmeci, Fi Side Tamamlama Yönetimi ofisinde', { sizes: '(min-width: 900px) 420px, 90vw', from: P })}<figcaption>Ofis fotoğrafı · 1400 × 1050 piksel<br><a href="${href('/assets/img/office-1400.webp', P)}" download>WebP indir</a></figcaption></figure></div><p class="small muted">Fotoğraflar haber ve tanıtım amacıyla, “Can Volkan Dökmeci” adı belirtilerek kullanılabilir. Baskı için daha yüksek çözünürlüklü dosyalar e-posta ile talep edilebilir.</p>`)}
-${sec('', `<div class="split"><div>${head2('Konuşma konuları', 'Panel ve röportaj başlıkları')}<ul class="topic-list">${bio.speakingTopics.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div><div>${head2('Basın dosyası', 'İndirilebilir içerikler')}<ul class="link-list link-list-light"><li><a href="${href('/basin-odasi/biyografi.txt', P)}" download><span>Biyografiler (düz metin)</span><small>TXT</small></a></li><li><a href="${href('/assets/img/portrait-1254.jpg', P)}" download><span>Portre</span><small>JPEG</small></a></li><li><a href="${href('/assets/img/og-image.jpg', P)}" download><span>Tanıtım görseli 1200 × 630</span><small>JPEG</small></a></li><li><a href="${href('/assets/img/cvd.png', P)}" download><span>CVD monogramı</span><small>PNG</small></a></li></ul></div></div>`)}
+${sec('', `<div class="split"><div>${head2('Konuşma konuları', 'Panel ve röportaj başlıkları')}<ul class="topic-list">${bio.speakingTopics.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div><div>${head2('Dijital basın kiti', 'İndirilebilir içerikler', '', 'basin-kiti')}<p><a class="btn btn-bordo" href="${href(PRESS_ZIP, P)}" download data-track="indirme">Basın kitini indir (ZIP)</a></p><ul class="link-list link-list-light"><li><a href="${href(CV_PDF, P)}" download data-track="indirme"><span>Özgeçmiş</span><small>PDF</small></a></li><li><a href="${href('/basin-odasi/biyografi.txt', P)}" download><span>Biyografiler (düz metin)</span><small>TXT</small></a></li><li><a href="${href('/assets/img/portrait-1254.jpg', P)}" download><span>Portre</span><small>JPEG</small></a></li><li><a href="${href('/assets/img/og-image.jpg', P)}" download><span>Tanıtım görseli 1200 × 630</span><small>JPEG</small></a></li><li><a href="${href('/assets/img/cvd.png', P)}" download><span>CVD monogramı</span><small>PNG</small></a></li></ul></div></div>`)}
 ${sec('section-alt', `<div class="split"><div>${head2('Yayınlar ve basın', 'Hızlı erişim')}<ul class="link-list link-list-light"><li>${ilink('/yayinlar/', '<span>Yayınlar</span><small>Makaleler, kitap, araştırmalar</small>', P)}</li><li>${ilink('/basinda-ben/', '<span>Basın arşivi</span><small>Doğrulanmış haberler</small>', P)}</li><li><a href="https://fisideyonetim.com.tr/" rel="noopener" data-track="cikis"><span>Fi Side basın açıklamaları</span><small>fisideyonetim.com.tr</small></a></li><li><a href="https://yakom.org.tr/gelismeler" rel="noopener" data-track="cikis"><span>YAKOM gelişmeleri</span><small>yakom.org.tr</small></a></li></ul></div><div>${head2('Röportaj talepleri', 'İletişim')}<p>Röportaj ve basın taleplerinizi konu, yayın kuruluşu ve tarih bilgisiyle birlikte iletmeniz yanıt sürecini hızlandırır.</p><p><a class="email email-dark" href="mailto:${site.email}?subject=R%C3%B6portaj%20talebi">${site.email}</a></p></div></div>`)}`;
   page({ path: P, title: 'Basın Odası | Can Volkan Dökmeci biyografi ve portreler', description: 'Can Volkan Dökmeci basın odası: 50, 150 ve 300 kelimelik biyografiler, İngilizce biyografi, indirilebilir portreler ve röportaj talepleri.', h1: 'Basın Odası', body, crumbs: [{ name: 'Ana sayfa', path: '/' }, { name: 'Basın Odası', path: P }], sitemapImages: [{ loc: imgAbs('portrait', 1254), title: 'Can Volkan Dökmeci portresi' }, { loc: abs('/assets/img/office-1400.webp'), title: 'Can Volkan Dökmeci, ofis' }], priority: '0.8' });
   write('basin-odasi/biyografi.txt', `CAN VOLKAN DÖKMECİ — BİYOGRAFİ METİNLERİ\nKaynak: ${URL_}/basin-odasi/\nGüncelleme: ${bio.updated}\n\n--- Kısa (≈50 kelime) ---\n${bio.bio50}\n\n--- Orta (≈150 kelime) ---\n${bio.bio150}\n\n--- Uzun (≈300 kelime) ---\n${bio.bio300.join('\n\n')}\n\n--- English ---\n${bio.bioEn.join('\n\n')}\n\nİletişim: ${site.email}\n`);
@@ -529,7 +559,7 @@ ${sec('section-alt', `<div class="split"><div>${head2('Yayınlar ve basın', 'H�
 {
   const P = '/iletisim/';
   const body = sec('', `<div class="page-head"><p class="kicker">İletişim</p><h1>İletişim</h1><p class="lead">Basın ve röportaj talepleri, akademik çalışmalar, kurumsal iş birliği ve konut mağdurlarının ortak sorunlarına yönelik temaslar için.</p></div>
-<div class="split"><div><h2>E-posta</h2><p><a class="email email-dark" href="mailto:${site.email}">${site.email}</a></p><button class="copy" type="button" data-copy-text="${site.email}">E-posta adresini kopyala</button><p class="copy-status" role="status" aria-live="polite"></p><h2>Konular</h2><ul><li>Basın ve röportaj talepleri</li><li>Panel ve konuşma davetleri</li><li>Akademik ve kurumsal iş birliği</li><li>Yarım kalan konut projelerine ilişkin başvurular (${ext('https://yakom.org.tr/', 'YAKOM')} üzerinden)</li></ul><p>${ilink('/kart/', 'Dijital kartvizit', P)} · ${ilink('/basin-odasi/', 'Basın odası', P)}</p><p class="small muted">Bu sitede iletişim formu ve çerez kullanılmaz; kişisel veri toplanmaz.</p></div><div><h2>Bağlantılar</h2>${socialList(P)}</div></div>`);
+<div class="split"><div><h2>E-posta</h2><p><a class="email email-dark" href="mailto:${site.email}">${site.email}</a></p><button class="copy" type="button" data-copy-text="${site.email}">E-posta adresini kopyala</button><p class="copy-status" role="status" aria-live="polite"></p><h2>Konular</h2><ul><li>Basın ve röportaj talepleri</li><li>Panel ve konuşma davetleri</li><li>Akademik ve kurumsal iş birliği</li><li>Yarım kalan konut projelerine ilişkin başvurular (${ext('https://yakom.org.tr/', 'YAKOM')} üzerinden)</li></ul><p>${ilink('/kart/', 'Dijital kartvizit', P)} · ${ilink('/basin-odasi/', 'Basın odası', P)}</p><p class="small muted">Bu site çerez kullanmaz.</p></div><div><h2>Bağlantılar</h2>${socialList(P)}</div></div>`);
   page({ path: P, title: 'İletişim | Can Volkan Dökmeci', description: 'Can Volkan Dökmeci ile iletişim: basın, röportaj, panel ve iş birliği talepleri için e-posta adresi ve doğrulanmış sosyal medya profilleri.', h1: 'İletişim', body, pageType: 'ContactPage', webPageExtra: { mainEntity: { '@id': PERSON_ID } }, crumbs: [{ name: 'Ana sayfa', path: '/' }, { name: 'İletişim', path: P }], priority: '0.7' });
 }
 
@@ -542,6 +572,33 @@ ${sec('section-alt', `<header class="sec-head"><p class="kicker">Key facts</p><h
 ${sec('', `<header class="sec-head"><p class="kicker">Publication</p><h2>Selected writing</h2></header><div class="grid-2">${articles.filter((a) => a.summaryEn).map((a) => `<article class="card"><p class="card-meta"><span>Essay</span><time datetime="${a.date}">July 2024</time></p><h3><a href="${href(articlePath(a), P)}">${esc(a.title)}</a></h3><p>${esc(a.summaryEn[0])}</p><p class="card-foot">${esc(a.periodical)}, Vol. ${a.volume}, No. ${a.issue}, pp. ${a.pages}</p></article>`).join('')}</div>`)}
 ${sec('section-dark', `<div class="split"><div><header class="sec-head"><p class="kicker">Contact</p><h2>Press and interviews</h2></header><p><a class="email" href="mailto:${site.email}">${site.email}</a></p></div><div><h2 class="h3-light">Profiles</h2>${socialList(P)}</div></div>`)}`;
   page({ path: P, lang: 'en', title: 'Can Volkan Dökmeci | Founder of YAKOMDER, Chair of Fi Side', ogTitle: 'Can Volkan Dökmeci', description: 'Can Volkan Dökmeci is founding president of YAKOMDER, an association for rights holders of unfinished housing in Türkiye, and chairs Fi Side Completion Management.', h1: 'Can Volkan Dökmeci', hero: true, body, pageType: 'ProfilePage', webPageExtra: { mainEntity: { '@id': PERSON_ID } }, crumbs: [{ name: 'English', path: '/en/' }], alternates: [{ lang: 'tr', path: '/' }, { lang: 'en', path: '/en/' }, { lang: 'x-default', path: '/' }], priority: '0.7', bodyClass: 'home' });
+}
+
+/* --- Görüş ve analizler / Çözüm önerileri --- */
+for (const [sec, list, title, lead, desc] of [
+  ['gorusler', opinions, 'Görüş ve analizler', 'Yarım kalan konut projeleri, hak sahipliği ve yönetişim üzerine görüş yazıları ve analizler.', 'Can Volkan Dökmeci\'nin yarım kalan konut projeleri, hak sahipliği ve şeffaf yönetim üzerine görüş yazıları ve analizleri.'],
+  ['cozum-onerileri', proposals, 'Çözüm önerileri', 'Yarım kalan konut projelerinin tamamlanmasına yönelik model ve politika önerileri.', 'Can Volkan Dökmeci\'nin yarım kalan konut projelerinin tamamlanmasına yönelik model ve kamu politikası önerileri.'],
+]) {
+  const P = `/${sec}/`;
+  const body = sec_(list, P, title, lead);
+  page({ path: P, title: `${title} | Can Volkan Dökmeci`, description: desc, h1: title, body, pageType: 'CollectionPage', webPageExtra: list.length ? { mainEntity: itemList(list.map((a) => ({ url: abs(articlePath(a)), name: a.title }))) } : {}, crumbs: [{ name: 'Ana sayfa', path: '/' }, { name: 'Yayınlar', path: '/yayinlar/' }, { name: title, path: P }], index: list.length >= TH, priority: '0.6' });
+}
+function sec_(list, P, title, lead) {
+  return sec('', `<div class="page-head"><p class="kicker">${esc(title)}</p><h1>${esc(title)}</h1><p class="lead">${esc(lead)}</p></div>${list.length ? `<div class="grid-2">${list.map((a) => articleCard(a, P, 2)).join('')}</div>` : '<p>Bu bölümde henüz yayımlanmış içerik bulunmuyor.</p>'}`);
+}
+
+/* --- Faaliyet raporları --- */
+{
+  const P = '/faaliyet-raporlari/';
+  const body = sec('', `<div class="page-head"><p class="kicker">Faaliyet raporları</p><h1>Faaliyet raporları</h1><p class="lead">Fi Side Tamamlama Yönetimi ve YAKOMDER çalışmalarına ilişkin dönemsel faaliyet raporları.</p></div>${reports.length ? `<ul class="doc-list">${reports.map((r) => `<li><div><p class="card-meta"><span>${esc(r.period || '')}</span><time datetime="${r.date}">${trDate(r.date)}</time></p><h2>${esc(r.title)}</h2><p>${esc(r.summary || '')}</p></div>${r.file ? `<a class="btn btn-outline" href="${href('/assets/dosyalar/' + r.file, P)}" download data-track="indirme">PDF indir</a>` : ''}</li>`).join('')}</ul>` : '<p>Bu bölümde henüz yayımlanmış rapor bulunmuyor.</p>'}`);
+  page({ path: P, title: 'Faaliyet Raporları | Can Volkan Dökmeci', description: 'Can Volkan Dökmeci\'nin Fi Side Tamamlama Yönetimi ve YAKOMDER çalışmalarına ilişkin dönemsel faaliyet raporları.', h1: 'Faaliyet raporları', body, pageType: 'CollectionPage', crumbs: [{ name: 'Ana sayfa', path: '/' }, { name: 'Yayınlar', path: '/yayinlar/' }, { name: 'Faaliyet raporları', path: P }], index: reports.length >= TH, priority: '0.5' });
+}
+
+/* --- Etkinlikler ve konferanslar --- */
+{
+  const P = '/etkinlikler/';
+  const body = sec('', `<div class="page-head"><p class="kicker">Etkinlikler</p><h1>Etkinlikler ve konferanslar</h1><p class="lead">Katıldığı konferans, panel, toplantı ve etkinlikler.</p></div>${events.length ? `<ul class="doc-list">${events.map((e) => `<li><div><p class="card-meta"><span>${esc(e.role || '')}</span><time datetime="${e.date}">${trDate(e.date)}</time></p><h2>${esc(e.title)}</h2><p>${esc(e.place || '')}</p></div>${e.url ? ext(e.url, 'Ayrıntılar', 'btn btn-outline') : ''}</li>`).join('')}</ul>` : '<p>Bu bölümde henüz yayımlanmış etkinlik bulunmuyor.</p>'}`);
+  page({ path: P, title: 'Etkinlikler ve Konferanslar | Can Volkan Dökmeci', description: 'Can Volkan Dökmeci\'nin katıldığı konferans, panel, toplantı ve etkinlikler; tarih, yer ve görev bilgileriyle.', h1: 'Etkinlikler', body, pageType: 'CollectionPage', ld: events.map((e, i) => ({ '@type': 'Event', '@id': `${abs(P)}#etkinlik-${i + 1}`, name: e.title, startDate: e.date, location: e.place ? { '@type': 'Place', name: e.place } : undefined, performer: { '@id': PERSON_ID }, eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled' })), crumbs: [{ name: 'Ana sayfa', path: '/' }, { name: 'Basında', path: '/basinda-ben/' }, { name: 'Etkinlikler', path: P }], index: events.length >= TH, priority: '0.5' });
 }
 
 /* --- 404 --- */
@@ -652,6 +709,8 @@ write('manifest.webmanifest', JSON.stringify({ name: site.name, short_name: 'C. 
   { src: '/assets/img/icon-512.png', sizes: '512x512', type: 'image/png' },
   { src: '/assets/img/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }, null, 2) + '\n');
 
+if (site.verification.googleFile && /^google[0-9a-f]+\.html$/.test(site.verification.googleFile)) write(site.verification.googleFile, `google-site-verification: ${site.verification.googleFile}`);
+
 /* ---------- Yazma ve eski dosya temizliği ---------- */
 function write(rel, content) {
   const p = path.join(OUT, rel);
@@ -669,4 +728,26 @@ for (const rel of previous) {
   }
 }
 fs.writeFileSync(manifestPath, JSON.stringify([...written].sort(), null, 2) + '\n');
+/* ---------- Bütünlük kontrolü: bağlantı verilen her yerel dosya gerçekten var mı? ---------- */
+{
+  const missing = [];
+  for (const rel of written) {
+    if (!rel.endsWith('.html')) continue;
+    const html = fs.readFileSync(path.join(OUT, rel), 'utf8');
+    const from = '/' + rel.replace(/index\.html$/, '');
+    for (const m of html.matchAll(/(?:href|src|srcset)="([^"]+)"/g)) {
+      for (const raw of m[1].split(',').map((x) => x.trim().split(' ')[0])) {
+        if (!raw || /^(https?:|mailto:|tel:|data:|#)/.test(raw)) continue;
+        let p = raw.split('#')[0].split('?')[0];
+        if (!p) continue;
+        p = p.startsWith('/') ? p : path.posix.join(from === '/404.html' ? '/' : from, p);
+        const target = path.join(OUT, p.endsWith('/') ? p + 'index.html' : p);
+        if (!fs.existsSync(target)) missing.push(`${rel} → ${raw}`);
+      }
+    }
+  }
+  for (const f of ['sitemap.xml', 'robots.txt', 'feed.xml', 'manifest.webmanifest', 'llms.txt', '404.html', 'favicon.ico', 'apple-touch-icon.png', 'CNAME']) if (!fs.existsSync(path.join(OUT, f))) missing.push(`(zorunlu dosya) ${f}`);
+  if (missing.length) { console.error('EKSİK DOSYALAR:\n' + [...new Set(missing)].join('\n')); process.exitCode = 1; }
+  else console.log('Bütünlük kontrolü: bağlantı verilen tüm yerel dosyalar mevcut.');
+}
 console.log(`Tamam: ${pagesOut.length} sayfa (${indexed.length} indekslenebilir), ${written.size} dosya üretildi${PREVIEW ? ' [önizleme kipi]' : ''}.`);

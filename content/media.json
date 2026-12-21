@@ -1,20 +1,83 @@
 {
-  "_aciklama": "Videolar, konuşmalar ve galeri. Video bağlantıları YAKOM Türkiye Instagram hesabındaki paylaşımlardır. Konuşma eklendiğinde 'talks' listesine yazın.",
+  "_aciklama": "Videolar, konuşmalar ve galeri. Video bağlantıları YAKOM Türkiye Instagram hesabındaki paylaşımlardır. Konuşma eklendiğinde 'talks' listesine yazın. Etkinlik ve konferanslar 'events' listesine {date, title, place, role, url} biçiminde eklenir.",
   "videos": [
-    {"date": "2026-12-03", "title": "Belediye ile çözüm masası çağrısı", "platform": "Instagram · YAKOM Türkiye", "url": "https://www.instagram.com/reel/Dgfxmr7O78R/"},
-    {"date": "2026-10-19", "title": "Üçüncü iğne: İzmir", "platform": "Instagram · YAKOM Türkiye", "url": "https://www.instagram.com/reel/DerN1bDFULR/"},
-    {"date": "2026-10-03", "title": "İkinci iğne: Bursa", "platform": "Instagram · YAKOM Türkiye", "url": "https://www.instagram.com/reel/DeCc5T3AOyk/"},
-    {"date": "2026-09-29", "title": "İlk iğne: İstanbul, Fi Side", "platform": "Instagram · YAKOM Türkiye", "url": "https://www.instagram.com/reel/Dd4LxKfNHc7/"},
-    {"date": "2026-09-28", "title": "Bu haritayı birlikte dolduracağız", "platform": "Instagram · YAKOM Türkiye", "url": "https://www.instagram.com/reel/Dd1u08ziMDA/", "image": "yakom-harita"},
-    {"date": "2026-09-27", "title": "Türkiye'de kaç ev yarım kaldı?", "platform": "Instagram · YAKOM Türkiye", "url": "https://www.instagram.com/reel/DdzeCtcxjK0/", "image": "yakom-kimse"}
+    {
+      "date": "2026-12-03",
+      "title": "Belediye ile çözüm masası çağrısı",
+      "platform": "Instagram · YAKOM Türkiye",
+      "url": "https://www.instagram.com/reel/Dgfxmr7O78R/"
+    },
+    {
+      "date": "2026-10-19",
+      "title": "Üçüncü iğne: İzmir",
+      "platform": "Instagram · YAKOM Türkiye",
+      "url": "https://www.instagram.com/reel/DerN1bDFULR/"
+    },
+    {
+      "date": "2026-10-03",
+      "title": "İkinci iğne: Bursa",
+      "platform": "Instagram · YAKOM Türkiye",
+      "url": "https://www.instagram.com/reel/DeCc5T3AOyk/"
+    },
+    {
+      "date": "2026-09-29",
+      "title": "İlk iğne: İstanbul, Fi Side",
+      "platform": "Instagram · YAKOM Türkiye",
+      "url": "https://www.instagram.com/reel/Dd4LxKfNHc7/"
+    },
+    {
+      "date": "2026-09-28",
+      "title": "Bu haritayı birlikte dolduracağız",
+      "platform": "Instagram · YAKOM Türkiye",
+      "url": "https://www.instagram.com/reel/Dd1u08ziMDA/",
+      "image": "yakom-harita"
+    },
+    {
+      "date": "2026-09-27",
+      "title": "Türkiye'de kaç ev yarım kaldı?",
+      "platform": "Instagram · YAKOM Türkiye",
+      "url": "https://www.instagram.com/reel/DdzeCtcxjK0/",
+      "image": "yakom-kimse"
+    }
   ],
   "talks": [],
   "gallery": [
-    {"image": "portrait", "w": 1254, "h": 1254, "caption": "Can Volkan Dökmeci, portre"},
-    {"image": "office", "w": 1400, "h": 1050, "caption": "Fi Side Tamamlama Yönetimi ofisinde"},
-    {"image": "yakom-kimse", "w": 562, "h": 1000, "caption": "YAKOM farkındalık kampanyası: Türkiye'de kaç ev yarım kaldı?"},
-    {"image": "yakom-harita", "w": 562, "h": 1000, "caption": "YAKOM kampanyası: Bu haritayı birlikte dolduracağız"},
-    {"image": "fiside-cagri", "w": 760, "h": 950, "caption": "Fi Side maliklerinden Esenyurt Belediyesi yönetimine açık çağrı"},
-    {"image": "fiside-duyuru", "w": 672, "h": 950, "caption": "Fi Side ruhsat süreci ve teknik çalışmalar bilgilendirmesi"}
-  ]
+    {
+      "image": "portrait",
+      "w": 1254,
+      "h": 1254,
+      "caption": "Can Volkan Dökmeci, portre"
+    },
+    {
+      "image": "office",
+      "w": 1400,
+      "h": 1050,
+      "caption": "Fi Side Tamamlama Yönetimi ofisinde"
+    },
+    {
+      "image": "yakom-kimse",
+      "w": 562,
+      "h": 1000,
+      "caption": "YAKOM farkındalık kampanyası: Türkiye'de kaç ev yarım kaldı?"
+    },
+    {
+      "image": "yakom-harita",
+      "w": 562,
+      "h": 1000,
+      "caption": "YAKOM kampanyası: Bu haritayı birlikte dolduracağız"
+    },
+    {
+      "image": "fiside-cagri",
+      "w": 760,
+      "h": 950,
+      "caption": "Fi Side maliklerinden Esenyurt Belediyesi yönetimine açık çağrı"
+    },
+    {
+      "image": "fiside-duyuru",
+      "w": 672,
+      "h": 950,
+      "caption": "Fi Side ruhsat süreci ve teknik çalışmalar bilgilendirmesi"
+    }
+  ],
+  "events": []
 }

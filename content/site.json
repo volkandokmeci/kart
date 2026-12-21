@@ -2,7 +2,10 @@
   "_aciklama": "Sitenin genel ayarları. Doğrulama kodlarını ve analiz kimliklerini buraya girin; boş bırakılan alanlar siteye eklenmez.",
   "url": "https://canvolkandokmeci.com",
   "name": "Can Volkan Dökmeci",
-  "alternateName": ["Can Volkan Dokmeci", "Volkan Dökmeci"],
+  "alternateName": [
+    "Can Volkan Dokmeci",
+    "Volkan Dökmeci"
+  ],
   "subtitle": "Sivil Toplum • Yönetim • Yazarlık",
   "slogan": "Sahadan gelen deneyim, toplum için çözüm.",
   "locale": "tr_TR",
@@ -14,7 +17,12 @@
     "Operasyon ve Lojistik Yöneticisi",
     "Yazar"
   ],
-  "rolesShort": ["YAKOMDER Kurucu Başkanı", "Fi Side Tamamlama Yönetimi Yönetim Kurulu Başkanı", "Operasyon ve Lojistik Yöneticisi", "Yazar"],
+  "rolesShort": [
+    "YAKOMDER Kurucu Başkanı",
+    "Fi Side Tamamlama Yönetimi Yönetim Kurulu Başkanı",
+    "Operasyon ve Lojistik Yöneticisi",
+    "Yazar"
+  ],
   "rolesEn": [
     "Founding President, Association of Victims of Unfinished Housing (YAKOMDER)",
     "Chairman of the Board, Fi Side Condominium Owners' Construction Completion Management",
@@ -46,16 +54,44 @@
     "https://fisideyonetim.com.tr/biyografi/can-volkan-dokmeci-2"
   ],
   "social": [
-    {"label": "LinkedIn", "handle": "Profesyonel profil", "url": "https://tr.linkedin.com/in/can-volkan-d%C3%B6kmeci-14a367a8"},
-    {"label": "X", "handle": "@volkan_dokmeci", "url": "https://x.com/volkan_dokmeci"},
-    {"label": "Instagram", "handle": "@volkandokmeci", "url": "https://www.instagram.com/volkandokmeci/"},
-    {"label": "ORCID", "handle": "0009-0002-5994-333X", "url": "https://orcid.org/0009-0002-5994-333X"}
+    {
+      "label": "LinkedIn",
+      "handle": "Profesyonel profil",
+      "url": "https://tr.linkedin.com/in/can-volkan-d%C3%B6kmeci-14a367a8"
+    },
+    {
+      "label": "X",
+      "handle": "@volkan_dokmeci",
+      "url": "https://x.com/volkan_dokmeci"
+    },
+    {
+      "label": "Instagram",
+      "handle": "@volkandokmeci",
+      "url": "https://www.instagram.com/volkandokmeci/"
+    },
+    {
+      "label": "ORCID",
+      "handle": "0009-0002-5994-333X",
+      "url": "https://orcid.org/0009-0002-5994-333X"
+    }
   ],
   "profiles": [
-    {"label": "YAKOM biyografisi", "url": "https://yakom.org.tr/can-volkan-dokmeci"},
-    {"label": "Fi Side resmî biyografisi", "url": "https://fisideyonetim.com.tr/biyografi/can-volkan-dokmeci-2"},
-    {"label": "Fi Side Malikleri Platformu biyografisi", "url": "https://www.fiside.org/can-volkan-dokmeci.html"},
-    {"label": "Fi Side basın arşivi", "url": "https://www.fiside.org/basinda.html"}
+    {
+      "label": "YAKOM biyografisi",
+      "url": "https://yakom.org.tr/can-volkan-dokmeci"
+    },
+    {
+      "label": "Fi Side resmî biyografisi",
+      "url": "https://fisideyonetim.com.tr/biyografi/can-volkan-dokmeci-2"
+    },
+    {
+      "label": "Fi Side Malikleri Platformu biyografisi",
+      "url": "https://www.fiside.org/can-volkan-dokmeci.html"
+    },
+    {
+      "label": "Fi Side basın arşivi",
+      "url": "https://www.fiside.org/basinda.html"
+    }
   ],
   "academic": {
     "orcid": "https://orcid.org/0009-0002-5994-333X",
@@ -66,27 +102,42 @@
   "organizations": {
     "yakomder": {
       "name": "Yarım Kalan Konut Mağdurları Derneği",
-      "alternateName": ["YAKOMDER", "YAKOM"],
+      "alternateName": [
+        "YAKOMDER",
+        "YAKOM"
+      ],
       "url": "https://yakom.org.tr/",
       "foundingDate": "2026-11-06",
       "registry": "Dernek Kütük No: 34-301-037",
       "location": "Esenyurt, İstanbul",
-      "sameAs": ["https://estk.org/kutuk/yarim-kalan-konut-magdurlari-dernegi", "https://www.instagram.com/yakomturkiye/", "https://x.com/yakomturkiye"]
+      "sameAs": [
+        "https://estk.org/kutuk/yarim-kalan-konut-magdurlari-dernegi",
+        "https://www.instagram.com/yakomturkiye/",
+        "https://x.com/yakomturkiye"
+      ]
     },
     "fiside": {
       "name": "Fi Side Kat İrtifakı Sahipleri İnşaatı Tamamlama Yönetimi",
-      "alternateName": ["Fi Side Yönetimi", "FiSide Tamamlama Yönetimi"],
+      "alternateName": [
+        "Fi Side Yönetimi",
+        "FiSide Tamamlama Yönetimi"
+      ],
       "url": "https://fisideyonetim.com.tr/",
       "foundingDate": "2025-02-14",
       "location": "Esenyurt, İstanbul",
-      "sameAs": ["https://www.fiside.org/", "https://www.instagram.com/fisidemalikleri/", "https://x.com/fisidemalikleri"]
+      "sameAs": [
+        "https://www.fiside.org/",
+        "https://www.instagram.com/fisidemalikleri/",
+        "https://x.com/fisidemalikleri"
+      ]
     }
   },
   "verification": {
-    "_aciklama": "Google Search Console ve Bing Webmaster Tools'un HTML etiketi yöntemiyle verdiği kodları (yalnızca content değeri) buraya yapıştırın.",
+    "_aciklama": "Google Search Console ve Bing Webmaster Tools'un HTML etiketi yöntemiyle verdiği kodları (yalnızca content değeri) 'google' ve 'bing' alanlarına yapıştırın. Google HTML dosyası yöntemini seçerseniz dosya adını (örn. google1a2b3c.html) 'googleFile' alanına yazın; dosya otomatik oluşturulur.",
     "google": "",
     "bing": "",
-    "yandex": ""
+    "yandex": "",
+    "googleFile": ""
   },
   "analytics": {
     "_aciklama": "Çerezsiz ölçüm. İkisi de ücretsiz. Boş bırakılırsa hiçbir ölçüm kodu yüklenmez.",
@@ -98,5 +149,7 @@
     "search": true,
     "training": true
   },
-  "indexThreshold": 2
+  "indexThreshold": 1,
+  "galleryThreshold": 6,
+  "_esikAciklama": "indexThreshold: bir liste sayfasının menüde görünmesi ve arama motorlarına açılması için gereken en az kayıt sayısı. galleryThreshold: galeri için en az görsel sayısı."
 }

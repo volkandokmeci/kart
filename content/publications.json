@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Yayınlar. section: makaleler | kitaplar | arastirmalar. status: yayimlandi | hazirlik | degerlendirme. Yalnızca 'yayimlandi' olanlar yayımlanmış olarak gösterilir. Hakemli olduğu doğrulanmayan yayınlarda 'peerReviewed' false kalır.",
+  "_aciklama": "Yayınlar. section: makaleler | kitaplar | arastirmalar. status: yayimlandi | hazirlik | degerlendirme. Yalnızca 'yayimlandi' olanlar yayımlanmış olarak gösterilir. Hakemli olduğu doğrulanmayan yayınlarda 'peerReviewed' false kalır. section ayrıca 'gorusler' (görüş ve analiz) veya 'cozum-onerileri' olabilir. Bir kayıt başka bir listede de görünecekse alsoIn: ['gorusler'] eklenir.",
   "items": [
     {
       "slug": "turkiye-azerbaycan-iliskilerinde-enerjinin-rolu",
@@ -30,7 +30,14 @@
         "It traces energy cooperation from Azerbaijan's independence in the early 1990s through the Baku-Tbilisi-Ceyhan oil pipeline, opened in 2006, and the Southern Gas Corridor formed by TANAP and TAP, arguing that these projects strengthened both countries' energy security and regional standing.",
         "After reviewing challenges such as diversification, the transition to renewables and the influence of external actors, it proposes joint steps in renewable energy, energy efficiency, energy trade and market integration, and research and development."
       ],
-      "keywords": ["enerji güvenliği", "Türkiye", "Azerbaycan", "Bakü-Tiflis-Ceyhan", "Güney Gaz Koridoru", "TANAP"]
+      "keywords": [
+        "enerji güvenliği",
+        "Türkiye",
+        "Azerbaycan",
+        "Bakü-Tiflis-Ceyhan",
+        "Güney Gaz Koridoru",
+        "TANAP"
+      ]
     },
     {
       "slug": "yarim-kalan-konut-projelerinde-cozum-seffaflik-ve-ortak-akilla-mumkun",
@@ -49,7 +56,15 @@
         "Fi Side örneğinde çözümün; farklı dönemlerde alınmış ruhsatlar, tadilat kararları ve sahadaki yapı durumu birlikte incelenerek, maliklerin mülkiyet haklarını, güvenlik koşullarını ve finansman ihtiyacını gözeten uygulanabilir bir yolla bulunabileceğini savunuyor.",
         "Maliklerin doğrulanabilir bilgilerle düzenli bilgilendirilmesini ve hak sahipleri, uzmanlar ve kamu kurumları arasında ortak bir irade oluşturulmasını öneriyor."
       ],
-      "keywords": ["yarım kalan konut", "Fi Side", "şeffaf yönetim", "hak sahipleri"]
+      "keywords": [
+        "yarım kalan konut",
+        "Fi Side",
+        "şeffaf yönetim",
+        "hak sahipleri"
+      ],
+      "alsoIn": [
+        "gorusler"
+      ]
     },
     {
       "slug": "yarim-kalan-insaatlar",
@@ -59,7 +74,9 @@
       "lang": "tr",
       "title": "Yarım Kalan İnşaatlar",
       "subtitle": "Hak Sahipleri İçin Hukuki ve Uygulamalı Tamamlama Rehberi",
-      "coauthors": ["Av. Gürhan Gülsevin"],
+      "coauthors": [
+        "Av. Gürhan Gülsevin"
+      ],
       "date": "2026-01-01",
       "dateLabel": "2026",
       "image": "book",

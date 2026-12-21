@@ -25,6 +25,10 @@ jobs:
           node-version: '20'
       - name: Siteyi üret
         run: node tools/build.mjs
+      - name: PDF özgeçmiş ve basın kitini üret
+        run: bash tools/indirilebilirler.sh
+      - name: Bütünlük kontrolüyle son derleme
+        run: node tools/build.mjs
       - name: Değişiklikleri kaydet
         run: |
           if [ -n "$(git status --porcelain)" ]; then

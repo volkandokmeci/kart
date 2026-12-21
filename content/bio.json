@@ -17,32 +17,100 @@
     "He began his professional career in logistics in 2006 and today manages warehouse operations and product flow at an international retail company. His essay “The Role of Energy in Turkey-Azerbaijan Relations” appeared in VERITAS (Vol. 15, No. 2, July 2024)."
   ],
   "facts": [
-    {"value": "2006", "label": "Lojistik ve operasyon yönetiminde profesyonel kariyerin başlangıcı"},
-    {"value": "3.296", "label": "Fi Side projesindeki bağımsız bölüm sayısı (projenin büyüklüğü)"},
-    {"value": "14 Şubat 2025", "label": "Fi Side Tamamlama Yönetimi'nin kuruluşu"},
-    {"value": "6 Kasım 2026", "label": "YAKOMDER'in kuruluşu"}
+    {
+      "value": "2006",
+      "label": "Lojistik ve operasyon yönetiminde profesyonel kariyerin başlangıcı"
+    },
+    {
+      "value": "3.296",
+      "label": "Fi Side projesindeki bağımsız bölüm sayısı"
+    },
+    {
+      "value": "14 Şubat 2025",
+      "label": "Fi Side Tamamlama Yönetimi'nin kuruluşu"
+    },
+    {
+      "value": "6 Kasım 2026",
+      "label": "YAKOMDER'in kuruluşu"
+    }
   ],
   "focusAreas": [
-    {"title": "Sivil toplum ve toplumsal dayanışma", "text": "Ortak sorunu yaşayan insanların kurumsal bir yapı altında hareket etmesi."},
-    {"title": "Yarım kalan konut projeleri", "text": "Durmuş projelerin teknik, hukuki ve mali açıdan tamamlanabilirliği."},
-    {"title": "Hak sahiplerinin örgütlenmesi", "text": "Malik iradesinin genel kurul, yönetim ve şeffaf raporlama ile temsil edilmesi."},
-    {"title": "Konut politikaları", "text": "Erken uyarı, tamamlama finansmanı ve kurumlar arası koordinasyon önerileri."},
-    {"title": "Gayrimenkul ve proje yönetimi", "text": "Ruhsat, imar, teknik inceleme ve yüklenici seçimi süreçlerinin takibi."},
-    {"title": "Operasyon ve lojistik yönetimi", "text": "Depo operasyonları, ürün akışı, ekip ve performans yönetimi."},
-    {"title": "Kurumsal yönetim", "text": "Hesap verebilirlik, belgeye dayalı karar alma ve düzenli bilgilendirme."},
-    {"title": "Dijital dönüşüm ve veri odaklı yönetim", "text": "Kararların ölçülebilir verilere ve dijital araçlara dayandırılması."}
+    {
+      "title": "Sivil toplum ve toplumsal dayanışma",
+      "text": "Ortak sorunu yaşayan insanların kurumsal bir yapı altında hareket etmesi."
+    },
+    {
+      "title": "Yarım kalan konut projeleri",
+      "text": "Durmuş projelerin teknik, hukuki ve mali açıdan tamamlanabilirliği."
+    },
+    {
+      "title": "Hak sahiplerinin örgütlenmesi",
+      "text": "Malik iradesinin genel kurul, yönetim ve şeffaf raporlama ile temsil edilmesi."
+    },
+    {
+      "title": "Konut politikaları",
+      "text": "Erken uyarı, tamamlama finansmanı ve kurumlar arası koordinasyon önerileri."
+    },
+    {
+      "title": "Gayrimenkul ve proje yönetimi",
+      "text": "Ruhsat, imar, teknik inceleme ve yüklenici seçimi süreçlerinin takibi."
+    },
+    {
+      "title": "Operasyon ve lojistik yönetimi",
+      "text": "Depo operasyonları, ürün akışı, ekip ve performans yönetimi."
+    },
+    {
+      "title": "Kurumsal yönetim",
+      "text": "Hesap verebilirlik, belgeye dayalı karar alma ve düzenli bilgilendirme."
+    },
+    {
+      "title": "Dijital dönüşüm ve veri odaklı yönetim",
+      "text": "Kararların ölçülebilir verilere ve dijital araçlara dayandırılması."
+    }
   ],
   "career": [
-    {"period": "2006", "title": "Lojistik alanında kariyer başlangıcı", "text": "Profesyonel çalışma hayatına lojistik alanında başladı."},
-    {"period": "Önceki dönem", "title": "Perakende lojistiği ve mağaza operasyonları", "text": "Perakende sektöründe mağaza ve lojistik operasyonlarında yöneticilik yaptı."},
-    {"period": "Günümüz", "title": "Depo operasyonları ve ürün akışı yönetimi", "text": "Uluslararası ölçekte faaliyet gösteren bir perakende şirketinde depo operasyonları, ürün akışı ve ekip yönetiminden sorumludur."}
+    {
+      "period": "2006",
+      "title": "Lojistik alanında kariyer başlangıcı",
+      "text": "Profesyonel çalışma hayatına lojistik alanında başladı."
+    },
+    {
+      "period": "Önceki dönem",
+      "title": "Perakende lojistiği ve mağaza operasyonları",
+      "text": "Perakende sektöründe mağaza ve lojistik operasyonlarında yöneticilik yaptı."
+    },
+    {
+      "period": "Günümüz",
+      "title": "Depo operasyonları ve ürün akışı yönetimi",
+      "text": "Uluslararası ölçekte faaliyet gösteren bir perakende şirketinde depo operasyonları, ürün akışı ve ekip yönetiminden sorumludur."
+    }
   ],
   "civic": [
-    {"period": "2023", "title": "Hak sahiplerinin sesi", "text": "Fi Side hak sahibi olarak projenin teslim edilmemesine ilişkin talepleri basın aracılığıyla kamuoyuna taşıdı."},
-    {"period": "14 Şubat 2025", "title": "Fi Side Tamamlama Yönetimi", "text": "Fi Side Kat İrtifakı Sahipleri İnşaatı Tamamlama Yönetimi kuruldu; Yönetim Kurulu Başkanı oldu."},
-    {"period": "8 Ekim 2026", "title": "Köşe yazısı", "text": "Yarım kalan konut projelerinde şeffaflık ve ortak akıl üzerine köşe yazısı yayımlandı."},
-    {"period": "6 Kasım 2026", "title": "YAKOMDER", "text": "Yarım Kalan Konut Mağdurları Derneği kuruldu; Kurucu Başkan oldu."},
-    {"period": "22 Kasım 2026", "title": "Kamu kurumlarıyla görüşme", "text": "Esenyurt Belediye Başkan Vekili ile Fi Side'ın ruhsat süreci üzerine görüştü."}
+    {
+      "period": "2023",
+      "title": "Hak sahiplerinin sesi",
+      "text": "Fi Side hak sahibi olarak projenin teslim edilmemesine ilişkin talepleri basın aracılığıyla kamuoyuna taşıdı."
+    },
+    {
+      "period": "14 Şubat 2025",
+      "title": "Fi Side Tamamlama Yönetimi",
+      "text": "Fi Side Kat İrtifakı Sahipleri İnşaatı Tamamlama Yönetimi kuruldu; Yönetim Kurulu Başkanı oldu."
+    },
+    {
+      "period": "8 Ekim 2026",
+      "title": "Köşe yazısı",
+      "text": "Yarım kalan konut projelerinde şeffaflık ve ortak akıl üzerine köşe yazısı yayımlandı."
+    },
+    {
+      "period": "6 Kasım 2026",
+      "title": "YAKOMDER",
+      "text": "Yarım Kalan Konut Mağdurları Derneği kuruldu; Kurucu Başkan oldu."
+    },
+    {
+      "period": "22 Kasım 2026",
+      "title": "Kamu kurumlarıyla görüşme",
+      "text": "Esenyurt Belediye Başkan Vekili ile Fi Side'ın ruhsat süreci üzerine görüştü."
+    }
   ],
   "speakingTopics": [
     "Yarım kalan konut projelerinde hak sahiplerinin örgütlenmesi",
@@ -52,11 +120,82 @@
     "Operasyon yönetimi deneyiminin sivil toplum çalışmalarına aktarılması"
   ],
   "faq": [
-    {"q": "Can Volkan Dökmeci kimdir?", "a": "Yarım kalan konut projelerinde hak sahiplerinin örgütlenmesi üzerine çalışan bir sivil toplum temsilcisi, yönetici ve yazardır. Yarım Kalan Konut Mağdurları Derneği'nin (YAKOMDER) Kurucu Başkanı ve Fi Side Kat İrtifakı Sahipleri İnşaatı Tamamlama Yönetimi'nin Yönetim Kurulu Başkanıdır."},
-    {"q": "Hangi görevleri yürütmektedir?", "a": "6 Kasım 2026'da kurulan YAKOMDER'in Kurucu Başkanı ve 14 Şubat 2025'te kurulan Fi Side Tamamlama Yönetimi'nin Yönetim Kurulu Başkanıdır. Profesyonel olarak bir perakende şirketinde depo operasyonları ve ürün akışı yönetiminden sorumludur."},
-    {"q": "Fi Side projesi nedir?", "a": "İstanbul Esenyurt'ta 2009'da satışa çıkan, 2012'de teslim edilmesi planlanan ancak yıllardır tamamlanamayan 3.296 bağımsız bölümlü bir konut projesidir. Hak sahipleri 2025'te projeyi kendi irade ve finansmanlarıyla tamamlamak için bir yönetim kurmuştur."},
-    {"q": "YAKOMDER nedir?", "a": "Yarım Kalan Konut Mağdurları Derneği, Türkiye genelindeki yarım kalan konut projelerinin hak sahiplerini ortak bir çatı altında buluşturmak amacıyla 6 Kasım 2026'da İstanbul Esenyurt'ta kurulmuştur (Dernek Kütük No: 34-301-037)."},
-    {"q": "Yayımlanmış çalışmaları nelerdir?", "a": "Temmuz 2024'te VERITAS dergisinde yayımlanan “The Role of Energy in Turkey-Azerbaijan Relations” başlıklı deneme ve 8 Ekim 2026'da Fi Side haber portalında yayımlanan köşe yazısı. Kitap ve araştırma çalışmaları hazırlık ve değerlendirme aşamasındadır."},
-    {"q": "Basın ve röportaj talepleri için nasıl ulaşılır?", "a": "volkandokmeci@yakom.org.tr adresine e-posta gönderebilirsiniz. Biyografi metinleri ve portreler Basın Odası sayfasında yer almaktadır."}
+    {
+      "q": "Can Volkan Dökmeci kimdir?",
+      "a": "Yarım kalan konut projelerinde hak sahiplerinin örgütlenmesi üzerine çalışan bir sivil toplum temsilcisi, yönetici ve yazardır. Yarım Kalan Konut Mağdurları Derneği'nin (YAKOMDER) Kurucu Başkanı ve Fi Side Kat İrtifakı Sahipleri İnşaatı Tamamlama Yönetimi'nin Yönetim Kurulu Başkanıdır."
+    },
+    {
+      "q": "Hangi görevleri yürütmektedir?",
+      "a": "6 Kasım 2026'da kurulan YAKOMDER'in Kurucu Başkanı ve 14 Şubat 2025'te kurulan Fi Side Tamamlama Yönetimi'nin Yönetim Kurulu Başkanıdır. Profesyonel olarak bir perakende şirketinde depo operasyonları ve ürün akışı yönetiminden sorumludur."
+    },
+    {
+      "q": "Fi Side projesi nedir?",
+      "a": "İstanbul Esenyurt'ta 2009'da satışa çıkan, 2012'de teslim edilmesi planlanan ancak yıllardır tamamlanamayan 3.296 bağımsız bölümlü bir konut projesidir. Hak sahipleri 2025'te projeyi kendi irade ve finansmanlarıyla tamamlamak için bir yönetim kurmuştur."
+    },
+    {
+      "q": "YAKOMDER nedir?",
+      "a": "Yarım Kalan Konut Mağdurları Derneği, Türkiye genelindeki yarım kalan konut projelerinin hak sahiplerini ortak bir çatı altında buluşturmak amacıyla 6 Kasım 2026'da İstanbul Esenyurt'ta kurulmuştur (Dernek Kütük No: 34-301-037)."
+    },
+    {
+      "q": "Yayımlanmış çalışmaları nelerdir?",
+      "a": "Temmuz 2024'te VERITAS dergisinde yayımlanan “The Role of Energy in Turkey-Azerbaijan Relations” başlıklı deneme ve 8 Ekim 2026'da Fi Side haber portalında yayımlanan köşe yazısı. Kitap ve araştırma çalışmaları hazırlık ve değerlendirme aşamasındadır."
+    },
+    {
+      "q": "Basın ve röportaj talepleri için nasıl ulaşılır?",
+      "a": "volkandokmeci@yakom.org.tr adresine e-posta gönderebilirsiniz. Biyografi metinleri ve portreler Basın Odası sayfasında yer almaktadır."
+    }
+  ],
+  "story": {
+    "title": "Bir evle başlayan mücadele",
+    "paragraphs": [
+      "2009 yılında, pek çok aile gibi ben de İstanbul Esenyurt'taki Fi Side projesinden bir ev aldım. Teslim tarihi 2012 olarak belirlenmişti. O ev benim için yalnızca bir konut değil, geleceğe dair bir plandı.",
+      "Teslim tarihi geldi ve geçti. Proje farklı süreçlerden geçerken biz hak sahipleri bekledik, sorduk, yanıt aradık. Zamanla aynı belirsizliği yaşayan binlerce aile olduğunu ve her birimizin bu yükü tek başına taşımaya çalıştığını gördüm.",
+      "2023'te hak sahibi olarak yaşadıklarımızı kamuoyuyla paylaşmaya başladım. 2025'te hak sahipleriyle birlikte projeyi kendi irademizle tamamlamak için bir yönetim kurduk; Yönetim Kurulu Başkanı olarak sorumluluk aldım. Kişisel bir hak arayışı, böylece ortak bir sorumluluğa dönüştü.",
+      "Fi Side'da öğrendiklerimiz, sorunun tek bir projeye ait olmadığını gösterdi. 2026'da Türkiye'nin farklı şehirlerindeki hak sahiplerini bir araya getirmek için YAKOMDER'i kurduk. Hâlâ evimin tamamlanmasını bekliyorum; ama bu bekleyişi artık binlerce insanla birlikte, örgütlü ve belgeye dayalı bir çalışmayla sürdürüyorum."
+    ]
+  },
+  "timeline": [
+    {
+      "year": "2006",
+      "title": "Profesyonel kariyer başlangıcı",
+      "text": "Lojistik alanında çalışma hayatına başladı; sonraki yıllarda perakende lojistiği ve operasyon yönetiminde görev aldı.",
+      "link": "/ozgecmis/",
+      "linkText": "Özgeçmiş"
+    },
+    {
+      "year": "2009",
+      "title": "Fi Side hak sahipliği",
+      "text": "İstanbul Esenyurt'taki Fi Side projesinden konut aldı. Teslimin 2012'de yapılması planlanıyordu.",
+      "link": "/fi-side/",
+      "linkText": "Fi Side"
+    },
+    {
+      "year": "2023",
+      "title": "Kamuoyuna yansıyan hak arama çalışmaları",
+      "text": "Hak sahibi olarak teslim edilmeyen konutlara ilişkin talepleri basın aracılığıyla kamuoyuna taşıdı.",
+      "link": "/basinda-ben/",
+      "linkText": "Basında"
+    },
+    {
+      "year": "2024",
+      "title": "İngilizce VERITAS yayını",
+      "text": "“The Role of Energy in Turkey-Azerbaijan Relations” başlıklı denemesi VERITAS dergisinin Temmuz 2024 sayısında yayımlandı.",
+      "link": "/makaleler/turkiye-azerbaycan-iliskilerinde-enerjinin-rolu/",
+      "linkText": "Yayını incele"
+    },
+    {
+      "year": "2025",
+      "title": "Fi Side Yönetim Kurulu Başkanlığı",
+      "text": "14 Şubat 2025'te kurulan Fi Side Kat İrtifakı Sahipleri İnşaatı Tamamlama Yönetimi'nin Yönetim Kurulu Başkanı oldu.",
+      "link": "/fi-side/",
+      "linkText": "Fi Side Tamamlama Yönetimi"
+    },
+    {
+      "year": "2026",
+      "title": "YAKOMDER Kurucu Başkanlığı",
+      "text": "6 Kasım 2026'da kurulan Yarım Kalan Konut Mağdurları Derneği'nin Kurucu Başkanı oldu.",
+      "link": "/yakom/",
+      "linkText": "YAKOMDER"
+    }
   ]
 }
