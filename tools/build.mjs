@@ -207,7 +207,7 @@ function navHtml(current) {
 }
 function headerHtml(current, lang) {
   const home = lang === 'en' ? '/en/' : '/';
-  return `<header class="site-header"><div class="wrap header-in"><a class="brand" href="${href(home, current)}" aria-label="${esc(site.name)}, ana sayfa"><img src="${href('/assets/img/cvd.webp', current)}" width="58" height="30" alt=""><span class="brand-name">Can Volkan <strong>Dökmeci</strong></span></a>${lang === 'en' ? `<nav class="nav nav-en" aria-label="Language"><ul class="nav-list"><li><a href="${href('/', current)}" hreflang="tr" lang="tr">Türkçe</a></li></ul></nav>` : `<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-bars" aria-hidden="true"></span><span class="sr-only">Menü</span></button>${navHtml(current)}`}</div></header>`;
+  return `<header class="site-header"><div class="wrap header-in"><a class="brand" href="${href(home, current)}" aria-label="${esc(site.name)}, ana sayfa"><img src="${href('/assets/img/cvd.webp', current)}" width="58" height="30" alt=""><span class="brand-name">Can Volkan <strong>Dökmeci</strong></span></a>${lang === 'en' ? `<nav class="nav nav-en" aria-label="Language"><ul class="nav-list"><li><a href="${href('/', current)}" hreflang="tr" lang="tr">Türkçe</a></li></ul></nav>` : `<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-bars" aria-hidden="true"></span><span class="sr-only">Menü</span></button>${navHtml(current)}<button class="ara-ac" type="button" aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="5"/><path d="m10.6 10.6 4.2 4.2"/></svg><span>Ara</span><kbd aria-hidden="true">Ctrl K</kbd></button>`}</div></header>`;
 }
 function footerHtml(current, lang) {
   if (lang === 'en') return `<footer class="site-footer site-footer-en"><div class="wrap"><p>© ${BUILD_DATE.slice(0, 4)} ${esc(site.name)} · <a href="${href('/', current)}" hreflang="tr" lang="tr">Türkçe site</a> · <a href="mailto:${site.email}">${site.email}</a></p></div></footer>`;
@@ -229,7 +229,7 @@ const pagesOut = [];
 function masthead(o, crumbs) {
   const m = !o.hero && !o.light && o.body.match(/<div class="page-head">[\s\S]*?<\/div>/);
   if (!m) return { head: o.hero ? '' : `<div class="wrap">${crumbsHtml(crumbs, o.path)}</div>`, body: o.body };
-  return { head: `<div class="masthead">${o.emblem ? `<img class="masthead-emblem" src="${href(`/assets/img/${o.emblem}-logo-400.webp`, o.path)}" width="400" height="${o.emblem === 'yakom' ? 383 : 400}" alt="" fetchpriority="low">` : ''}<div class="wrap">${crumbsHtml(crumbs, o.path)}${m[0]}</div></div>`, body: o.body.replace(m[0], '') };
+  return { head: `<div class="masthead">${o.emblem ? '' : '<canvas class="wire" data-wire="band" aria-hidden="true"></canvas>'}${o.emblem ? `<img class="masthead-emblem" src="${href(`/assets/img/${o.emblem}-logo-400.webp`, o.path)}" width="400" height="${o.emblem === 'yakom' ? 383 : 400}" alt="" fetchpriority="low">` : ''}<div class="wrap">${crumbsHtml(crumbs, o.path)}${m[0]}</div></div>`, body: o.body.replace(m[0], '') };
 }
 function page(o) {
   const lang = o.lang || 'tr';
@@ -305,7 +305,22 @@ ${analytics}
 </html>
 `;
   write(o.path === '/404.html' ? '404.html' : o.path.replace(/^\//, '') + 'index.html', html);
+  if (o.index !== false && lang === 'tr' && o.path !== '/404.html') indexPage(o);
   pagesOut.push({ path: o.path, index: o.index !== false, modified: o.modified || BUILD_DATE, images: o.sitemapImages || [], alternates: o.alternates, title: o.title, description: o.description, priority: o.priority });
+}
+
+/* ---------- Arama dizini: her sayfa başlıklarına göre bölünür; ziyaretçi aramayı açınca indirilir ---------- */
+const searchIndex = [];
+function plain(h) { return h.replace(/<(svg|canvas|button|script)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(); }
+function indexPage(o) {
+  const u = PREVIEW ? o.path.slice(1) + 'index.html' : o.path.slice(1);
+  const parts = o.body.split(/(?=<h[123][ >])/);
+  parts.forEach((part, i) => {
+    const m = part.match(/^<h([123])[^>]*>([\s\S]*?)<\/h\1>/);
+    if (!m) return;
+    const text = plain(part.slice(m[0].length));
+    searchIndex.push({ u, p: o.path === '/' ? 'Ana sayfa' : o.h1, h: plain(m[2]), x: text.slice(0, 900), n: Number(m[1]) });
+  });
 }
 
 /* ---------- Bileşenler ---------- */
@@ -358,7 +373,7 @@ function orgCard(key, from) {
 {
   const P = '/';
   const body = `
-<section class="hero" data-stage><div class="hero-in">
+<section class="hero" data-stage><canvas class="wire" data-wire="hero" aria-hidden="true"></canvas><div class="hero-in">
   <div class="hero-text">
     <p class="kicker">${esc(site.subtitle)}</p>
     <h1 data-depth="name"><span class="ln"><span>Can Volkan</span></span> <span class="ln"><span>Dökmeci</span></span></h1>
@@ -367,7 +382,7 @@ function orgCard(key, from) {
     <p class="slogan">${esc(site.slogan)}</p>
     <p class="hero-cta">${ilink('/hakkimda/', 'Biyografi', P, 'btn btn-gold')} ${ilink('/basin-odasi/', 'Basın odası', P, 'btn btn-ghost')}</p>
   </div>
-  <figure class="hero-portrait"><div class="hero-photo" data-depth="photo">${picture('portrait', 'Can Volkan Dökmeci portresi', { sizes: '(min-width: 900px) 88vh, 108vw', eager: true })}</div><figcaption>${esc(site.location)}</figcaption></figure>
+  <figure class="hero-portrait"><div class="hero-photo" data-depth="photo">${picture('portrait', 'Can Volkan Dökmeci portresi', { sizes: '(min-width: 900px) 440px, 48vw', eager: true })}</div><figcaption>${esc(site.location)}</figcaption></figure>
   <span class="cue" aria-hidden="true"></span>
 </div></section>
 <section class="section facts-band" aria-label="Temel bilgiler"><div class="wrap">${factsHtml()}</div></section>
@@ -577,7 +592,7 @@ ${sec('section-alt', `<div class="split"><div>${head2('Yayınlar ve basın', 'H�
 /* --- English --- */
 {
   const P = '/en/';
-  const body = `<section class="hero" data-stage><div class="hero-in"><div class="hero-text"><p class="kicker">Civil Society • Management • Writing</p><h1 data-depth="name"><span class="ln"><span>Can Volkan</span></span> <span class="ln"><span>Dökmeci</span></span></h1><p class="slogan">Experience from the field, solutions for society.</p><div class="hero-roles"><ul class="roles">${site.rolesEn.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div><p class="hero-cta"><a class="btn btn-gold" href="mailto:${site.email}">Contact</a> <a class="btn btn-ghost" href="${href('/', P)}" hreflang="tr" lang="tr">Türkçe</a></p></div><figure class="hero-portrait"><div class="hero-photo" data-depth="photo">${picture('portrait', 'Portrait of Can Volkan Dökmeci', { sizes: '(min-width: 900px) 88vh, 108vw', eager: true, from: P })}</div><figcaption>Istanbul, Türkiye</figcaption></figure><span class="cue" aria-hidden="true"></span></div></section>
+  const body = `<section class="hero" data-stage><canvas class="wire" data-wire="hero" aria-hidden="true"></canvas><div class="hero-in"><div class="hero-text"><p class="kicker">Civil Society • Management • Writing</p><h1 data-depth="name"><span class="ln"><span>Can Volkan</span></span> <span class="ln"><span>Dökmeci</span></span></h1><p class="slogan">Experience from the field, solutions for society.</p><div class="hero-roles"><ul class="roles">${site.rolesEn.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div><p class="hero-cta"><a class="btn btn-gold" href="mailto:${site.email}">Contact</a> <a class="btn btn-ghost" href="${href('/', P)}" hreflang="tr" lang="tr">Türkçe</a></p></div><figure class="hero-portrait"><div class="hero-photo" data-depth="photo">${picture('portrait', 'Portrait of Can Volkan Dökmeci', { sizes: '(min-width: 900px) 440px, 48vw', eager: true, from: P })}</div><figcaption>Istanbul, Türkiye</figcaption></figure><span class="cue" aria-hidden="true"></span></div></section>
 ${sec('', `<header class="sec-head"><p class="kicker">Biography</p><h2>About Can Volkan Dökmeci</h2></header><div class="prose cols-2">${bio.bioEn.map((p) => `<p>${esc(p)}</p>`).join('')}</div>`)}
 ${sec('section-alt', `<header class="sec-head"><p class="kicker">Key facts</p><h2>Verifiable dates</h2></header><dl class="facts"><div><dt>Professional career in logistics and operations since</dt><dd>2006</dd></div><div><dt>Independent units in the Fi Side project (project size)</dt><dd>3,296</dd></div><div><dt>Fi Side Completion Management founded</dt><dd>${enDate('2025-02-14')}</dd></div><div><dt>YAKOMDER founded</dt><dd>${enDate('2026-11-06')}</dd></div></dl>`)}
 ${sec('', `<header class="sec-head"><p class="kicker">Publication</p><h2>Selected writing</h2></header><div class="articles">${articles.filter((a) => a.summaryEn).map((a) => `<article class="card"><p class="card-meta"><span>Essay</span><time datetime="${a.date}">July 2024</time></p><h3><a href="${href(articlePath(a), P)}">${esc(a.title)}</a></h3><p>${esc(a.summaryEn[0])}</p><p class="card-foot">${esc(a.periodical)}, Vol. ${a.volume}, No. ${a.issue}, pp. ${a.pages}</p></article>`).join('')}</div>`)}
@@ -715,6 +730,7 @@ ${press.filter((p) => p.type !== 'kurumsal').map((p) => `- ${p.date} · ${p.outl
 - İletişim: ${site.email}
 `);
 
+write('assets/arama.json', JSON.stringify(searchIndex));
 write('manifest.webmanifest', JSON.stringify({ name: site.name, short_name: 'C. V. Dökmeci', description: bio.bio50, lang: 'tr', start_url: '/', scope: '/', display: 'standalone', background_color: '#F7F5F0', theme_color: '#310B17', icons: [
   { src: '/assets/img/icon-192.png', sizes: '192x192', type: 'image/png' },
   { src: '/assets/img/icon-512.png', sizes: '512x512', type: 'image/png' },
