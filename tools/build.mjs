@@ -26,6 +26,7 @@ const pubs = read('content/publications.json').items;
 const media = read('content/media.json');
 const reports = fs.existsSync(path.join(ROOT, 'content/reports.json')) ? read('content/reports.json').items.slice().sort((a, b) => b.date.localeCompare(a.date)) : [];
 const events = (media.events || []).slice().sort((a, b) => b.date.localeCompare(a.date));
+const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const posts = loadPosts();
 const URL_ = site.url.replace(/\/$/, '');
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
@@ -37,7 +38,6 @@ const CV_PDF = '/assets/dosyalar/can-volkan-dokmeci-ozgecmis.pdf';
 const PRESS_ZIP = '/assets/dosyalar/can-volkan-dokmeci-basin-kiti.zip';
 
 /* ---------- Yardımcılar ---------- */
-const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 function trDate(iso) { const [y, m, d] = iso.split('-').map(Number); return `${d} ${AYLAR[m - 1]} ${y}`; }
@@ -778,3 +778,4 @@ fs.writeFileSync(manifestPath, JSON.stringify([...written].sort(), null, 2) + '\
   else console.log('Bütünlük kontrolü: bağlantı verilen tüm yerel dosyalar mevcut.');
 }
 console.log(`Tamam: ${pagesOut.length} sayfa (${indexed.length} indekslenebilir), ${written.size} dosya üretildi${PREVIEW ? ' [önizleme kipi]' : ''}.`);
+
