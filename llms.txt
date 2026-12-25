@@ -29,6 +29,8 @@ Bu dosya, yapay zekâ destekli arama ve yanıt sistemlerinin siteyi özetlemesin
 - [English](https://canvolkandokmeci.com/en/)
 
 ## Yayınlar
+- [Türkiye Konut Tamamlama Modeli 2027](https://canvolkandokmeci.com/cozum-onerileri/turkiye-konut-tamamlama-modeli-2027/) — Politika raporu, yedi maddelik öneri; güncel sürüm 2.1 (Zenodo): https://doi.org/10.5281/zenodo.25590042
+- [Türkiye Housing Completion Model 2027 — English summary](https://canvolkandokmeci.com/en/housing-completion-model-2027/)
 - [Yarım Kalan Konut Projelerinde Çözüm, Şeffaflık ve Ortak Akılla Mümkün](https://canvolkandokmeci.com/makaleler/yarim-kalan-konut-projelerinde-cozum-seffaflik-ve-ortak-akilla-mumkun/) — Köşe yazısı, Fi Side haber portalı, 8 Ekim 2026
 - [The Role of Energy in Turkey-Azerbaijan Relations](https://canvolkandokmeci.com/makaleler/turkiye-azerbaycan-iliskilerinde-enerjinin-rolu/) — Dergi denemesi, VERITAS 15(2), 27–29, Temmuz 2024
 - Yarım Kalan İnşaatlar — Kitap çalışması; durum: Hazırlık aşamasında (yayımlanmamıştır)

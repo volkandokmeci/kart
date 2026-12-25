@@ -19,7 +19,7 @@
   ],
   "rolesShort": [
     "YAKOMDER Kurucu Başkanı",
-    "Fi Side Tamamlama Yönetimi Yönetim Kurulu Başkanı",
+    "Fi Side Yönetim Kurulu Başkanı",
     "Operasyon ve Lojistik Yöneticisi",
     "Yazar"
   ],
@@ -57,7 +57,8 @@
     {
       "label": "LinkedIn",
       "handle": "Profesyonel profil",
-      "url": "https://tr.linkedin.com/in/can-volkan-d%C3%B6kmeci-14a367a8"
+      "url": "https://tr.linkedin.com/in/can-volkan-d%C3%B6kmeci-14a367a8",
+      "handleEn": "Professional profile"
     },
     {
       "label": "X",
@@ -78,19 +79,23 @@
   "profiles": [
     {
       "label": "YAKOM biyografisi",
-      "url": "https://yakom.org.tr/can-volkan-dokmeci"
+      "url": "https://yakom.org.tr/can-volkan-dokmeci",
+      "labelEn": "Biography on YAKOM (in Turkish)"
     },
     {
       "label": "Fi Side resmî biyografisi",
-      "url": "https://fisideyonetim.com.tr/biyografi/can-volkan-dokmeci-2"
+      "url": "https://fisideyonetim.com.tr/biyografi/can-volkan-dokmeci-2",
+      "labelEn": "Official Fi Side biography (in Turkish)"
     },
     {
       "label": "Fi Side Malikleri Platformu biyografisi",
-      "url": "https://www.fiside.org/can-volkan-dokmeci.html"
+      "url": "https://www.fiside.org/can-volkan-dokmeci.html",
+      "labelEn": "Biography on the Fi Side Owners Platform (in Turkish)"
     },
     {
       "label": "Fi Side basın arşivi",
-      "url": "https://www.fiside.org/basinda.html"
+      "url": "https://www.fiside.org/basinda.html",
+      "labelEn": "Fi Side press archive (in Turkish)"
     }
   ],
   "academic": {
@@ -151,5 +156,23 @@
   },
   "indexThreshold": 1,
   "galleryThreshold": 6,
-  "_esikAciklama": "indexThreshold: bir liste sayfasının menüde görünmesi ve arama motorlarına açılması için gereken en az kayıt sayısı. galleryThreshold: galeri için en az görsel sayısı."
+  "_esikAciklama": "indexThreshold: bir liste sayfasının menüde görünmesi ve arama motorlarına açılması için gereken en az kayıt sayısı. galleryThreshold: galeri için en az görsel sayısı.",
+  "featuredReport": {
+    "_aciklama": "Ana sayfada, Basın Odası'nda ve İngilizce sayfada öne çıkarılan rapor. slug: content/yazilar içindeki dosya adı.",
+    "slug": "turkiye-konut-tamamlama-modeli-2027",
+    "lead": "Yarım kalan konutların nasıl tamamlanabileceğine dair yedi maddelik politika önerisi. Bir aile neye para verdiğini, ödemenin hangi işi bitireceğini ve parasını kimin koruyacağını önceden bilmeli.",
+    "steps": [
+      "Envanter",
+      "Temsil",
+      "Ruhsat",
+      "İflas",
+      "Ortak sorumluluk ve finansman",
+      "Denetim",
+      "Önleme"
+    ],
+    "doi": "10.5281/zenodo.25590042",
+    "version": "2.1",
+    "versionDate": "2026-12-24",
+    "versionPages": 29
+  }
 }

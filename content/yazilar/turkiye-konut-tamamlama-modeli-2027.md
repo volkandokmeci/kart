@@ -4,12 +4,19 @@ description: Can Volkan Dökmeci’nin yarım kalan konutlar için yedi maddelik
 date: 2026-12-22
 kind: Politika raporu
 section: cozum-onerileri
+updated: 2026-12-25
+doi: 10.5281/zenodo.25590042
+en: /en/housing-completion-model-2027/
 tags: [konut, kat irtifakı, ortak alanlar, Fi Side, YAKOM]
 ---
 
 Yarım kalan konut projelerinin tamamlanması için yedi maddelik yapısal çözüm önerisi.
 
-[Raporu PDF olarak indir](/Turkiye_Konut_Tamamlama_Modeli_2027.pdf)
+**Sürüm notu.** Bu sayfadaki metin ve PDF, 22 Aralık 2026 tarihli 18 sayfalık sürümdür. Malik katılımı, karar ve tahsilat usulleri ile kanun önerilerini ayrıntılandıran 29 sayfalık 2.1 sürümü Zenodo’da yayımlandı.
+
+[Genişletilmiş 2.1 sürümünü Zenodo’da aç](https://doi.org/10.5281/zenodo.25590042)
+
+[Bu sayfadaki sürümü PDF olarak indir](/Turkiye_Konut_Tamamlama_Modeli_2027.pdf)
 
 ## Sunuş • Aynı ev için ikinci kez ödeme meselesi
 
@@ -23,7 +30,7 @@ Diğer taraftan, iflas eden bir şirketin yıllar sonra yapabileceği ödemeyi b
 
 **Önerimin ölçüsü basit. Aile, neye para verdiğini, ödemenin hangi işi bitireceğini ve o iş bitmezse parasını kimin koruyacağını önceden bilmeli.**
 
-### Can Volkan Dökmeci
+**Can Volkan Dökmeci**
 
 Yarım Kalan Konut Mağdurları Derneği (YAKOMDER) Kurucu Başkanı
 
@@ -45,7 +52,7 @@ Fi Side Kat İrtifakı Sahipleri İnşaatı Tamamlama Yönetimi Başkanı
 
 ### Karar vericinin okuma rehberi
 
-Yedi adım sayfa 4–11’de, örnek bütçe ve hane hesabı 12–14’te, Fi Side uygulama soruları 15’te, pilot ve mevzuat takvimi 16–17’de yer alıyor. Kaynaklar son sayfada.
+Yedi adım 01–07 numaralı bölümlerde, örnek bütçe ve hane hesabı üç mali ekte yer alıyor. Fi Side uygulama soruları “Saha uygulaması”, takvim ise “Pilot program” ve “Mevzuat gündemi” bölümlerinde. Kaynaklar metnin sonunda.
 
 **Bu metin yazarın politika önerisidir. Bir kamu programı, tahsilat kararı, kredi taahhüdü veya herhangi bir proje için verilmiş ruhsat anlamına gelmez.**
 
@@ -133,7 +140,7 @@ Bağımsız değerleme, tahsilat zamanı, sıra ve rehin etkisini alacaklı grup
 
 **Bu örnekte tamamlama seçeneği mevcut koşullarda kabul edilmez. Farkın kimin tarafından karşılanacağı belgelenmeden masa kaynağı kullanılamaz.**
 
-## 05   /   Ortak sorumluluk • Malik katkısının hukuki sınırı
+## 05.1   /   Ortak sorumluluk • Malik katkısının hukuki sınırı
 
 Kat irtifakında yapının sözleşmeye ve plana uygun tamamlanması için tarafların kendi borçlarını zamanında yerine getirmesi ve işi kolaylaştırması gerekir. Kat Mülkiyeti Kanunu’nun 17 ve 26. maddeleri bu karşılıklı sorumluluğun dayanağıdır. İlk soru, sözleşme ve tapuya göre kimin hangi işi üstlendiğidir. [1]
 
@@ -151,7 +158,7 @@ Paylı mülkiyette işlem türü ve gerekli rızalar Türk Medeni Kanunu uyarın
 
 **Yüklenicinin iflası tek başına onun bütün borcunu maliklere geçirmez.**
 
-## 05   /   Finansman • Son çare olarak ortak tamamlama payı
+## 05.2   /   Finansman • Son çare olarak ortak tamamlama payı
 
 Önerilen Zorunlu Tamamlama Katkı Payı, ancak özel kanunla, zorunlu ortak işler için ve belgeli açıkla sınırlı kurulmalı. Mevcut ve geçerli borçlar ayrı hesaplanmalı. Yeni yükümlülük için şu sıranın tamamı aranmalı.
 
